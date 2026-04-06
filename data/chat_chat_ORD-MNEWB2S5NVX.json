@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "from": "admin",
+    "type": "text",
+    "text": "Здравствуйте! Заказ ORD-MNEWB2S5NVX (ааа) принят. Предоплата $50 получена. Ожидайте ответа администратора.",
+    "time": "20:33",
+    "reactions": {
+      "heart": true,
+      "fire": true,
+      "sparkle": true
+    },
+    "read": true
+  },
+  {
+    "id": 1774987629956,
+    "from": "user",
+    "type": "text",
+    "text": "привет",
+    "time": "23:07",
+    "read": false,
+    "reactions": {},
+    "replyTo": null
+  },
+  {
+    "id": 1775037829227,
+    "from": "user",
+    "type": "text",
+    "text": "аа",
+    "time": "13:03",
+    "read": false,
+    "reactions": {},
+    "replyTo": null
+  },
+  {
+    "id": 1775038323205,
+    "from": "user",
+    "type": "text",
+    "text": "у тебя мама сдохла",
+    "time": "13:12",
+    "read": false,
+    "reactions": {
+      "thumbsUp": true,
+      "heart": true
+    },
+    "replyTo": null
+  },
+  {
+    "id": 1775038337760,
+    "from": "user",
+    "type": "text",
+    "text": "ааа",
+    "time": "13:12",
+    "read": false,
+    "reactions": {
+      "check": true
+    },
+    "replyTo": 1775038323205
+  }
+]

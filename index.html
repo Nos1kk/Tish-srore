@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tish Store — Маркетплейс дизайна</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/sidebar.css">
+<link rel="stylesheet" href="catalog/catalog.css">
+<link rel="stylesheet" href="profile/profile.css">
+<link rel="stylesheet" href="profile/profile-sections.css">
+<link rel="stylesheet" href="profile/profile-modals.css">
+<link rel="stylesheet" href="profile/profile-header.css">
+<link rel="stylesheet" href="profile/profile-base.css">
+<link rel="stylesheet" href="profile/animations-profile.css">
+<link rel="stylesheet" href="chat/chat.css">
+<link rel="stylesheet" href="partners/partners.css">
+<link rel="stylesheet" href="referrals/referrals.css">
+<link rel="stylesheet" href="subscription/subscription.css">
+<link rel="stylesheet" href="nft-shop/nft-shop.css">
+<link rel="stylesheet" href="admin/admin.css">
+<link rel="stylesheet" href="css/stub.css">
+<link rel="stylesheet" href="news/news.css">
+<link rel="stylesheet" href="css/cart.css">
+<style>
+/* ===== NOTIFICATIONS PANEL ===== */
+.notif-panel {
+  position: fixed;
+  top: 70px;
+  right: 16px;
+  width: 360px;
+  max-height: 480px;
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, rgba(139,92,246,0.15));
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(139,92,246,0.18);
+  z-index: 500;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  animation: notifSlideIn 0.22s ease;
+}
+.notif-panel.is-open { display: flex; }
+@keyframes notifSlideIn {
+  from { opacity: 0; transform: translateY(-10px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.notif-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--color-border, rgba(139,92,246,0.1));
+}
+.notif-panel__title {
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.notif-panel__title svg { width:18px;height:18px;stroke:var(--color-primary,#7c3aed);fill:none;stroke-width:2; }
+.notif-panel__close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 8px;
+  color: var(--color-muted, #888);
+  display: flex;
+  align-items: center;
+  transition: background 0.2s;
+}
+.notif-panel__close:hover { background: rgba(139,92,246,0.08); }
+.notif-panel__close svg { width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2; }
+.notif-panel__actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.notif-panel__mark-all {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: var(--color-primary, #7c3aed);
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.notif-panel__mark-all:hover { background: rgba(139,92,246,0.08); }
+.notif-panel__body {
+  overflow-y: auto;
+  flex: 1;
+  padding: 8px 0;
+}
+.notif-panel__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: var(--color-muted, #888);
+  font-size: 0.88rem;
+  gap: 10px;
+}
+.notif-panel__empty svg { width:40px;height:40px;stroke:var(--color-muted,#ccc);fill:none;stroke-width:1.5;opacity:0.5; }
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: background 0.15s;
+  position: relative;
+}
+.notif-item:hover { background: rgba(139,92,246,0.05); }
+.notif-item.is-unread { background: rgba(139,92,246,0.06); }
+.notif-item.is-unread::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary, #7c3aed);
+}
+.notif-item__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(217,70,239,0.1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+}
+.notif-item__body { flex: 1; min-width: 0; }
+.notif-item__title {
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.notif-item__text {
+  font-size: 0.78rem;
+  color: var(--color-muted, #888);
+  line-height: 1.4;
+}
+.notif-item__time {
+  font-size: 0.72rem;
+  color: var(--color-muted, #aaa);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.notif-panel__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 499;
+  display: none;
+}
+.notif-panel__overlay.is-open { display: block; }
+
+/* ===== FIX: Sidebar fav button ===== */
+.sidebar__fav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(139,92,246,0.08);
+  border: 1px solid rgba(139,92,246,0.15);
+  color: var(--color-primary, #7c3aed);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s;
+  margin-top: 8px;
+  cursor: pointer;
+}
+.sidebar__fav-btn:hover {
+  background: rgba(139,92,246,0.15);
+  transform: translateY(-1px);
+}
+.sidebar__fav-btn svg {
+  width: 14px !important;
+  height: 14px !important;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+.sidebar__fav-count {
+  background: var(--color-primary, #7c3aed);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  min-width: 18px;
+  text-align: center;
+  display: inline-block;
+}
+
+/* Fix sidebar user top layout */
+.sidebar__user-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background 0.2s;
+}
+.sidebar__user-top:hover { background: rgba(139,92,246,0.05); }
+.sidebar__user-top-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="preloader__fog"></div>
+  <div class="preloader__visual">
+    <div class="preloader__ring preloader__ring--1"></div>
+    <div class="preloader__ring preloader__ring--2"></div>
+    <div class="preloader__ring preloader__ring--3"></div>
+    <div class="preloader__core"></div>
+  </div>
+  <div class="preloader__content">
+    <div class="preloader__logo">TISH STORE</div>
+    <div class="preloader__bar-wrapper"><div class="preloader__bar" id="preloaderBar"></div></div>
+    <div class="preloader__status">Загрузка...</div>
+  </div>
+</div>
+
+<div class="scroll-progress" id="scrollProgress" style="width:0%"></div>
+
+<!-- BACKGROUND -->
+<div class="bg-animated">
+  <div class="bg-orb bg-orb--1"></div>
+  <div class="bg-orb bg-orb--2"></div>
+  <div class="bg-orb bg-orb--3"></div>
+  <div class="bg-orb bg-orb--4"></div>
+</div>
+<div class="bg-grid bg-grid--animated"></div>
+<div class="bg-noise"></div>
+<div class="stars-container" id="starsContainer"></div>
+<div class="bg-cursor-light" id="cursorLight"></div>
+
+<!-- NOTIFICATIONS PANEL -->
+<div class="notif-panel__overlay" id="notifOverlay" onclick="Notifications.close()"></div>
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-panel__header">
+    <div class="notif-panel__title">
+      <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      Уведомления
+    </div>
+    <div class="notif-panel__actions">
+      <button class="notif-panel__mark-all" onclick="Notifications.markAllRead()">Всё прочитано</button>
+      <button class="notif-panel__close" onclick="Notifications.close()">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="notif-panel__body" id="notifPanelBody">
+    <div class="notif-panel__empty">
+      <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      Уведомлений пока нет
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container container--wide">
+    <div class="navbar__inner">
+      <a href="#" class="navbar__logo" onclick="App.showPage('catalog')">
+        <div class="navbar__logo-mark">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>
+        </div>
+        <span>TISH STORE</span>
+      </a>
+      <div class="navbar__nav">
+        <a href="#" class="navbar__link active" data-page="catalog">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Каталог
+        </a>
+        <a href="#" class="navbar__link" data-page="nft-shop">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
+          NFT
+        </a>
+        <a href="#" class="navbar__link" data-page="app-stub">
+          <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          Приложение
+        </a>
+      </div>
+      <div class="navbar__actions">
+        <button class="navbar__notification" data-tooltip="Корзина" onclick="Cart.openCartModal()">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="navbar__notification-dot" data-cart-count style="display:none;">0</span>
+        </button>
+        <button class="navbar__notification notification-bell" data-tooltip="Уведомления" id="notifBtn" onclick="Notifications.toggle()">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="navbar__notification-dot" id="notifDot" style="display:none;"></span>
+        </button>
+        <div class="navbar__avatar" id="navAvatar" data-tooltip="Профиль" onclick="App.showPage('profile')" style="cursor:pointer">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="navbar__avatar-badge"></span>
+        </div>
+        <button class="navbar__mobile-btn" id="mobileMenuBtn">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- SIDEBAR TOGGLE -->
+<button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebarGlobal()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+</button>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- APP LAYOUT -->
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar__user-top" id="sidebarUserTop">
+      <div class="sidebar__user-top-row" onclick="App.showPage('profile')">
+        <div class="sidebar__user-avatar">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="sidebar__user-avatar-status"></span>
+        </div>
+        <div class="sidebar__user-info">
+          <div class="sidebar__user-name" id="sidebarUserName">Пользователь</div>
+          <div class="sidebar__user-role" id="sidebarUserRole">Ур. 1</div>
+        </div>
+      </div>
+      <a href="#" class="sidebar__fav-btn"
+         onclick="event.preventDefault();event.stopPropagation();App.showPage('favorites')"
+         data-tooltip="Избранное">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Избранное
+        <span class="sidebar__fav-count" data-fav-count>0</span>
+      </a>
+    </div>
+
+    <div class="sidebar__divider"></div>
+
+    <div class="sidebar__section">
+      <div class="sidebar__label">Основное</div>
+      <a href="#" class="sidebar__link active" data-page="catalog">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Каталог
+      </a>
+      <a href="#" class="sidebar__link" data-page="nft-shop">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
+        NFT Магазин
+      </a>
+      <a href="#" class="sidebar__link" data-page="app-stub">
+        <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        Приложение
+      </a>
+    </div>
+
+    <div class="sidebar__divider"></div>
+
+    <div class="sidebar__section">
+      <div class="sidebar__label">Общение</div>
+      <a href="#" class="sidebar__link" data-page="chat">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Чаты
+        <span class="sidebar__link-badge" data-chat-count>0</span>
+      </a>
+    </div>
+
+    <div class="sidebar__divider"></div>
+
+    <div class="sidebar__section">
+      <div class="sidebar__label">Программы Лояльности</div>
+      <a href="#" class="sidebar__link" data-page="subscription">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        Подписка
+      </a>
+      <a href="#" class="sidebar__link" data-page="referrals">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Рефералы
+      </a>
+      <a href="#" class="sidebar__link" data-page="partners">
+        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Партнёрка
+      </a>
+    </div>
+
+    <div class="sidebar__divider"></div>
+
+    <div class="sidebar__section">
+      <div class="sidebar__label">Новости</div>
+      <a href="#" class="sidebar__link" data-page="news">
+        <svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+        Обновление
+      </a>
+    </div>
+
+    <div class="sidebar__divider"></div>
+
+    <div class="sidebar__section">
+      <div class="sidebar__label">Управление</div>
+      <a href="#" class="sidebar__link" onclick="event.preventDefault();Admin.openAdmin();">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Админ-панель
+      </a>
+    </div>
+
+    <div class="sidebar__promo">
+      <div class="sidebar__promo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="sidebar__promo-title">Tishara Club</div>
+      <div class="sidebar__promo-desc">Получай кэшбек и плюшки</div>
+      <button class="btn btn-primary btn-sm" onclick="App.showPage('subscription')">Подробнее</button>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- ═══════════════════════════════════════
+         CATALOG
+    ═══════════════════════════════════════ -->
+    <div class="page-section active" id="page-catalog">
+      <div class="container">
+        <div class="catalog-header">
+          <div class="catalog-header__top">
+            <h1 class="catalog-header__title">Каталог <span class="text-gradient">дизайнов</span></h1>
+            <div class="catalog-header__count">Найдено: <span>8 товаров</span></div>
+          </div>
+          <div class="catalog-search">
+            <div class="catalog-search__field">
+              <svg class="catalog-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" class="catalog-search__input" placeholder=" ">
+              <span class="catalog-search__placeholder-text"></span>
+            </div>
+          </div>
+          <div class="catalog-tabs-wrapper">
+            <div class="catalog-tabs">
+              <button class="catalog-tab active" data-filter="all">Все</button>
+              <button class="catalog-tab" data-filter="web">Веб / IT</button>
+              <button class="catalog-tab" data-filter="design">Дизайн</button>
+              <button class="catalog-tab" data-filter="video">Видеопродакшен</button>
+              <button class="catalog-tab" data-filter="marketing">Продакшен / Маркетинг</button>
+            </div>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         NEWS
+    ═══════════════════════════════════════ -->
+    <div class="page-section" id="page-news">
+      <div class="container"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         APP STUB
+    ═══════════════════════════════════════ -->
+    <div class="page-section" id="page-app-stub">
+      <div class="stub-page">
+        <div class="stub-card">
+          <div class="stub-card__bg-orb"></div>
+          <div class="stub-card__bg-orb stub-card__bg-orb--2"></div>
+
+          <div class="stub-icon-wrap">
+            <div class="stub-icon-ring"></div>
+            <div class="stub-icon-ring"></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="5" y="2" width="14" height="20" rx="2"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+              <line x1="9" y1="6" x2="15" y2="6"/>
+            </svg>
+          </div>
+
+          <div class="stub-title">
+            Приложение<br>
+            <span class="stub-highlight">скоро</span>
+          </div>
+          <p class="stub-subtitle">
+            Мы активно переносим код с Telegram-бота на платформу.<br>
+            Мобильное приложение для iOS и Android появится совсем скоро!
+          </p>
+
+          <div class="stub-badges">
+            <span class="stub-badge stub-badge--purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Скоро
+            </span>
+            <span class="stub-badge stub-badge--amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              В разработке
+            </span>
+          </div>
+
+          <div class="stub-progress">
+            <div class="stub-progress__label">
+              <span>Готовность платформы</span><span>50%</span>
+            </div>
+            <div class="stub-progress__bar-wrap">
+              <div class="stub-progress__bar-fill" style="width:50%"></div>
+            </div>
+          </div>
+
+          <div class="stub-report">
+            <div class="stub-report__header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Нашли баг?
+            </div>
+            <div class="stub-report__text">
+              Сообщите на официальный аккаунт
+              <a href="https://t.me/tishteam" target="_blank" class="stub-report__tg">@tishteam</a>
+              — в будущем вам выдадут бонусы за помощь в работе!
+            </div>
+          </div>
+
+          <a href="https://t.me/tishteamspace" target="_blank" class="stub-tg-btn">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-2.04 9.613c-.153.678-.555.843-1.125.524l-3.093-2.28-1.492 1.435c-.165.165-.304.304-.623.304l.223-3.163 5.75-5.19c.25-.223-.054-.346-.387-.123l-7.106 4.473-3.06-.957c-.665-.207-.679-.665.138-.984l11.955-4.61c.554-.2 1.038.137.86.958z"/></svg>
+            Следить за обновлениями
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         FAVORITES
+    ═══════════════════════════════════════ -->
+    <div class="page-section" id="page-favorites">
+      <div class="container">
+        <div class="catalog-header">
+          <div class="catalog-header__top">
+            <h1 class="catalog-header__title">Избранное <span class="text-gradient">♥</span></h1>
+            <div class="catalog-header__count">Сохранено: <span data-fav-count>0</span></div>
+          </div>
+        </div>
+        <div class="product-grid" id="favoritesGrid"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         PROFILE
+    ═══════════════════════════════════════ -->
+    <div class="page-section" id="page-profile">
+      <div class="container">
+        <div class="profile-page">
+
+          <div class="profile-header p-reveal" id="profileHeaderBlock">
+            <div class="profile-banner">
+              <div class="profile-banner-bg"></div>
+              <div class="profile-banner-blob profile-banner-blob--1"></div>
+              <div class="profile-banner-blob profile-banner-blob--2"></div>
+              <div class="profile-banner-blob profile-banner-blob--3"></div>
+              <div class="profile-banner-grid"></div>
+              <div class="profile-banner__stars"></div>
+              <div class="profile-banner__sticker-overlay" id="bannerStickerOverlay"></div>
+              <div class="profile-banner__nft-slots" id="bannerNftSlots"></div>
+              <button class="profile-banner__edit" onclick="Profile.openBannerModal()">
+                <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Обложка
+              </button>
+            </div>
+            <div class="profile-info">
+              <div class="profile-avatar-wrapper">
+                <div class="profile-avatar-halo"></div>
+                <div class="profile-orbital profile-orbital--1"></div>
+                <div class="profile-orbital profile-orbital--2"></div>
+                <div class="profile-orbital profile-orbital--3"></div>
+                <div class="profile-avatar" onclick="Profile.openAvatarUpload()"></div>
+                <div class="profile-avatar__status"></div>
+              </div>
+              <div class="profile-name-row">
+                <h2 class="profile-name">Новый пользователь</h2>
+                <span class="profile-name-nft-mini" id="nicknameNftMini"></span>
+                <div class="profile-verified" data-tooltip="Верифицирован" style="display:none">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <span class="profile-level-badge">Ур. 1 — Новичок</span>
+              </div>
+              <p class="profile-username"></p>
+              <p class="profile-bio">Нажмите «Редактировать»</p>
+              <div class="profile-tags"></div>
+              <div class="profile-stats-row"></div>
+              <div id="profileRegionIndicator" style="margin-top:16px;margin-bottom:8px;text-align:center">
+                <button onclick="Profile.openRegionModal()" style="display:inline-flex;align-items:center;gap:10px;padding:10px 24px;background:linear-gradient(135deg,rgba(139,92,246,0.08),rgba(217,70,239,0.08));border:2px solid rgba(139,92,246,0.15);border-radius:9999px;cursor:pointer;font-size:0.88rem;font-weight:600;color:var(--purple-600,#7c3aed);transition:all 0.3s ease;"
+                  onmouseover="this.style.borderColor='rgba(139,92,246,0.4)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 16px rgba(139,92,246,0.15)'"
+                  onmouseout="this.style.borderColor='rgba(139,92,246,0.15)';this.style.transform='';this.style.boxShadow=''">
+                  <span style="font-size:1.2rem">🌍</span>
+                  <span>Выберите регион</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="opacity:0.5"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+              <div class="profile-actions">
+                <button class="btn btn-primary" onclick="Profile.openEditProfile()">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  Редактировать
+                </button>
+                <button class="btn btn-secondary" onclick="Profile.openNftCustomizationModal()">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
+                  NFT Стиль
+                </button>
+                <button class="btn btn-secondary" onclick="Profile.openCustomizationModal()">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c.55 0 1-.45 1-1 0-.28-.11-.5-.28-.67-.18-.2-.28-.43-.28-.73 0-.55.45-1 1-1h1.73c3.14 0 5.69-2.55 5.69-5.69C22.14 5.96 17.63 2 12 2z"/></svg>
+                  Стиль
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-content">
+            <div class="profile-main">
+              <div class="profile-card p-reveal">
+                <div class="profile-card__header">
+                  <div class="profile-card__title">
+                    <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    Мои заказы
+                  </div>
+                  <span class="profile-card__action" id="ordersCount"></span>
+                </div>
+                <div id="ordersList"></div>
+              </div>
+              <div class="profile-card p-reveal">
+                <div class="profile-card__header">
+                  <div class="profile-card__title">
+                    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    Избранное
+                  </div>
+                  <span class="profile-card__action" onclick="App.showPage('favorites')">Все →</span>
+                </div>
+                <div class="profile-favorites-grid" id="profileFavoritesGrid"></div>
+              </div>
+              <div class="profile-card p-reveal">
+                <div class="profile-card__header">
+                  <div class="profile-card__title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
+                    Моя NFT коллекция
+                  </div>
+                  <span class="profile-card__action" onclick="App.showPage('nft-shop')">NFT Магазин →</span>
+                </div>
+                <div class="nft-collection-grid" id="nftCollectionGrid"></div>
+              </div>
+              <div class="profile-card p-reveal">
+                <div class="profile-card__header">
+                  <div class="profile-card__title">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Недавно просмотренные
+                  </div>
+                  <span class="profile-card__action" onclick="Profile.clearHistory()">Очистить</span>
+                </div>
+                <div class="history-scroll" id="historyScroll"></div>
+              </div>
+              <div class="profile-card p-reveal">
+                <div class="profile-card__header">
+                  <div class="profile-card__title">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    Мои отзывы
+                  </div>
+                </div>
+                <div class="reviews-list" id="reviewsList"></div>
+              </div>
+              <div class="profile-card p-reveal">
+                <div class="profile-card__header">
+                  <div class="profile-card__title">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                    Достижения
+                  </div>
+                  <span class="profile-card__action" data-achievements-count></span>
+                </div>
+                <div class="achievements-grid" id="achievementsGrid"></div>
+              </div>
+              <div class="profile-card p-reveal">
+                <div class="profile-card__header">
+                  <div class="profile-card__title">
+                    <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    Рекомендации
+                  </div>
+                  <span class="profile-card__action" onclick="App.showPage('catalog')">В каталог →</span>
+                </div>
+                <div class="recommendations-scroll" id="recommendationsScroll"></div>
+              </div>
+            </div>
+
+            <div class="profile-sidebar">
+              <div class="profile-card balance-card p-reveal">
+                <div class="balance-card__header">
+                  <div class="balance-card__title">TISHARA</div>
+                  <div class="balance-card__badge">✦ Бонусы</div>
+                </div>
+                <div class="balance-card__amount" id="tisharaBalanceDisplay">0 ✦</div>
+                <div class="balance-card__subtitle" style="font-size:0.82rem;opacity:0.7;margin-bottom:12px;position:relative;z-index:1;">Оплата части заказа</div>
+                <div class="balance-card__recent" id="tisharaRecentList" style="position:relative;z-index:1;"></div>
+                <div class="balance-card__actions" style="position:relative;z-index:1;">
+                  <button class="balance-card__btn balance-card__btn--primary" onclick="Profile.openSpendTishara()">Обменять</button>
+                  <button class="balance-card__btn balance-card__btn--secondary" onclick="Profile.openTisharaHistory()">История</button>
+                </div>
+              </div>
+              <div class="profile-card p-reveal" style="cursor:pointer" onclick="Cart.openCartModal()">
+                <div class="profile-card__title">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                  Корзина
+                </div>
+                <div id="cartQuickContent" style="position:relative;z-index:1;font-size:0.85rem;color:var(--color-muted);">Пусто</div>
+              </div>
+              <div class="profile-card level-card p-reveal">
+                <div class="profile-card__title" style="justify-content:center">
+                  <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  Уровень
+                </div>
+                <div class="level-card__number">1</div>
+                <div class="level-card__rank">Новичок</div>
+                <div class="level-progress"><div class="level-progress__bar" style="width:0%"></div></div>
+                <div class="level-progress__labels"><span>0 / 100 XP</span><span>Уровень 2</span></div>
+                <button class="btn btn-ghost btn-sm btn-block" onclick="Profile.openLevelsModal()" style="margin-top:14px">Все уровни</button>
+              </div>
+              <div class="profile-card p-reveal" style="cursor:pointer" onclick="Profile.openGiftsModal()">
+                <div class="profile-card__title">
+                  <svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                  Мои подарки
+                </div>
+                <div id="giftsQuickContent" style="font-size:0.85rem;color:var(--color-muted);position:relative;z-index:1;">Скидки и бонусы</div>
+              </div>
+              <div class="profile-card referral-profile-card p-reveal">
+                <div class="profile-card__title">
+                  <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  Рефералы
+                </div>
+                <div class="referral-mini-stats" style="position:relative;z-index:1">
+                  <div class="referral-mini-stat">
+                    <span class="referral-mini-stat__value" data-ref-invited>0</span>
+                    <span class="referral-mini-stat__label">Друзей</span>
+                  </div>
+                  <div class="referral-mini-stat">
+                    <span class="referral-mini-stat__value" data-ref-earned>0 ✦</span>
+                    <span class="referral-mini-stat__label">Бонусов</span>
+                  </div>
+                </div>
+                <p style="font-size:0.82rem;color:var(--color-muted);margin-bottom:4px;position:relative;z-index:1">Ваш код:</p>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;position:relative;z-index:1">
+                  <code id="myRefCodeDisplay" style="font-family:var(--font-mono);font-size:1rem;font-weight:800;color:var(--purple-600)"></code>
+                  <button class="btn btn-ghost btn-sm" onclick="Profile.editMyRefCode()" style="padding:4px 10px;font-size:0.72rem">Изменить</button>
+                </div>
+                <div class="referral-link-group" style="position:relative;z-index:1;margin-bottom:8px">
+                  <input type="text" class="referral-link-input" value="" readonly>
+                  <button class="referral-copy-btn" onclick="Profile.copyReferralLink()">Копировать</button>
+                </div>
+                <div class="referral-history-list" style="position:relative;z-index:1"></div>
+                <div class="referral-code-section">
+                  <div class="referral-code-section__label">Код друга:</div>
+                  <div class="referral-code-group">
+                    <input type="text" class="referral-code-input" id="referralCodeInput" placeholder="TISH-XXXX" maxlength="20" style="text-transform:uppercase">
+                    <button class="referral-code-apply" onclick="Profile.applyReferralCode()">Применить</button>
+                  </div>
+                </div>
+              </div>
+              <div class="profile-card p-reveal">
+                <div class="profile-card__title">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                  Настройки
+                </div>
+                <div class="settings-list">
+                  <div class="settings-item" onclick="Profile.openSettings('edit')">
+                    <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    Изменить профиль
+                    <svg class="settings-item__arrow" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                  </div>
+                  <div class="settings-item" onclick="Profile.openSettings('notifications')">
+                    <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    Уведомления
+                    <svg class="settings-item__arrow" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                  </div>
+                  <div class="settings-item" onclick="Profile.openSettings('customization')">
+                    <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c.55 0 1-.45 1-1 0-.28-.11-.5-.28-.67-.18-.2-.28-.43-.28-.73 0-.55.45-1 1-1h1.73c3.14 0 5.69-2.55 5.69-5.69C22.14 5.96 17.63 2 12 2z"/></svg>
+                    Кастомизация
+                    <svg class="settings-item__arrow" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                  </div>
+                  <div class="settings-item" onclick="Profile.resetProfile()" style="color:#ef4444">
+                    <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    Сбросить профиль
+                    <svg class="settings-item__arrow" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         CHAT
+    ═══════════════════════════════════════ -->
+    <div class="page-section" id="page-chat">
+      <div class="container">
+        <div class="chat-page" id="chatPage"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         PARTNERS — ЗАГЛУШКА
+    ═══════════════════════════════════════ -->
+    <div class="page-section" id="page-partners">
+      <div class="stub-page">
+        <div class="stub-card">
+          <div class="stub-card__bg-orb"></div>
+          <div class="stub-card__bg-orb stub-card__bg-orb--2"></div>
+
+          <div class="stub-icon-wrap">
+            <div class="stub-icon-ring"></div>
+            <div class="stub-icon-ring"></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.8 19.8 0 0 1 1.63 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.82a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </div>
+
+          <div class="stub-title">
+            Партнёрская программа<br>
+            <span class="stub-highlight">скоро</span>
+          </div>
+          <p class="stub-subtitle">
+            Партнёрская программа находится в активной разработке.<br>
+            Скоро вы сможете зарабатывать, привлекая новых пользователей!
+          </p>
+
+          <div class="stub-badges">
+            <span class="stub-badge stub-badge--purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Скоро
+            </span>
+            <span class="stub-badge stub-badge--amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              В разработке
+            </span>
+          </div>
+
+          <div class="stub-progress">
+            <div class="stub-progress__label">
+              <span>Готовность</span><span>30%</span>
+            </div>
+            <div class="stub-progress__bar-wrap">
+              <div class="stub-progress__bar-fill" style="width:30%"></div>
+            </div>
+          </div>
+
+          <div class="stub-report">
+            <div class="stub-report__header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Нашли баг?
+            </div>
+            <div class="stub-report__text">
+              Сообщите на <a href="https://t.me/tishteam" target="_blank" class="stub-report__tg">@tishteam</a> — и получите бонусы за помощь!
+            </div>
+          </div>
+
+          <a href="https://t.me/tishteamspace" target="_blank" class="stub-tg-btn">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-2.04 9.613c-.153.678-.555.843-1.125.524l-3.093-2.28-1.492 1.435c-.165.165-.304.304-.623.304l.223-3.163 5.75-5.19c.25-.223-.054-.346-.387-.123l-7.106 4.473-3.06-.957c-.665-.207-.679-.665.138-.984l11.955-4.61c.554-.2 1.038.137.86.958z"/></svg>
+            Следить за TISH TEAM
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         REFERRALS — ЗАГЛУШКА
+    ═══════════════════════════════════════ -->
+    <div class="page-section" id="page-referrals">
+      <div class="stub-page">
+        <div class="stub-card">
+          <div class="stub-card__bg-orb"></div>
+          <div class="stub-card__bg-orb stub-card__bg-orb--2"></div>
+
+          <div class="stub-icon-wrap">
+            <div class="stub-icon-ring"></div>
+            <div class="stub-icon-ring"></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+
+          <div class="stub-title">
+            Реферальная система<br>
+            <span class="stub-highlight">скоро</span>
+          </div>
+          <p class="stub-subtitle">
+            Реферальная система переезжает с Telegram-бота.<br>
+            Приглашай друзей и зарабатывай бонусы TISHARA!
+          </p>
+
+          <div class="stub-badges">
+            <span class="stub-badge stub-badge--purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Скоро
+            </span>
+            <span class="stub-badge stub-badge--amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              В разработке
+            </span>
+          </div>
+
+          <div class="stub-progress">
+            <div class="stub-progress__label">
+              <span>Готовность</span><span>40%</span>
+            </div>
+            <div class="stub-progress__bar-wrap">
+              <div class="stub-progress__bar-fill" style="width:40%"></div>
+            </div>
+          </div>
+
+          <div class="stub-report">
+            <div class="stub-report__header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Нашли баг?
+            </div>
+            <div class="stub-report__text">
+              Сообщите на <a href="https://t.me/tishteam" target="_blank" class="stub-report__tg">@tishteam</a> — и получите бонусы за помощь!
+            </div>
+          </div>
+
+          <a href="https://t.me/tishteamspace" target="_blank" class="stub-tg-btn">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-2.04 9.613c-.153.678-.555.843-1.125.524l-3.093-2.28-1.492 1.435c-.165.165-.304.304-.623.304l.223-3.163 5.75-5.19c.25-.223-.054-.346-.387-.123l-7.106 4.473-3.06-.957c-.665-.207-.679-.665.138-.984l11.955-4.61c.554-.2 1.038.137.86.958z"/></svg>
+            Следить за обновлениями
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         NFT SHOP — ЗАГЛУШКА
+    ═══════════════════════════════════════ -->
+    <div class="page-section" id="page-nft-shop">
+      <div class="stub-page">
+        <div class="stub-card">
+          <div class="stub-card__bg-orb"></div>
+          <div class="stub-card__bg-orb stub-card__bg-orb--2"></div>
+
+          <div class="stub-icon-wrap">
+            <div class="stub-icon-ring"></div>
+            <div class="stub-icon-ring"></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/>
+              <line x1="12" y1="22" x2="12" y2="15.5"/>
+              <polyline points="22 8.5 12 15.5 2 8.5"/>
+            </svg>
+          </div>
+
+          <div class="stub-title">
+            NFT Магазин<br>
+            <span class="stub-highlight">в разработке</span>
+          </div>
+          <p class="stub-subtitle">
+            Команда переносит NFT-магазин с бота на сайт. Скоро вы сможете покупать
+            уникальные NFT, которые кастомизируют ваш профиль и дают привилегии.
+          </p>
+
+          <div class="stub-badges">
+            <span class="stub-badge stub-badge--amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Активная разработка
+            </span>
+            <span class="stub-badge stub-badge--purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Скоро
+            </span>
+          </div>
+
+          <div class="stub-progress">
+            <div class="stub-progress__label">
+              <span>Готовность</span><span>45%</span>
+            </div>
+            <div class="stub-progress__bar-wrap">
+              <div class="stub-progress__bar-fill" style="width:45%"></div>
+            </div>
+          </div>
+
+          <div class="stub-report">
+            <div class="stub-report__header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Нашли баг?
+            </div>
+            <div class="stub-report__text">
+              Сообщите на <a href="https://t.me/tishteam" target="_blank" class="stub-report__tg">@tishteam</a> — и получите бонусы!
+            </div>
+          </div>
+
+          <a href="https://t.me/tishteamspace" target="_blank" class="stub-tg-btn">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-2.04 9.613c-.153.678-.555.843-1.125.524l-3.093-2.28-1.492 1.435c-.165.165-.304.304-.623.304l.223-3.163 5.75-5.19c.25-.223-.054-.346-.387-.123l-7.106 4.473-3.06-.957c-.665-.207-.679-.665.138-.984l11.955-4.61c.554-.2 1.038.137.86.958z"/></svg>
+            Следить за TISH TEAM
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         SUBSCRIPTION — ЗАГЛУШКА
+    ═══════════════════════════════════════ -->
+    <div class="page-section" id="page-subscription">
+      <div class="stub-page">
+        <div class="stub-card">
+          <div class="stub-card__bg-orb"></div>
+          <div class="stub-card__bg-orb stub-card__bg-orb--2"></div>
+
+          <div class="stub-icon-wrap">
+            <div class="stub-icon-ring"></div>
+            <div class="stub-icon-ring"></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+
+          <div class="stub-title">
+            Tishara Club<br>
+            <span class="stub-highlight">скоро</span>
+          </div>
+          <p class="stub-subtitle">
+            Кэшбек, подписки и специальные бонусы переезжают с Telegram-бота на сайт.<br>
+            Мы максимально быстро стараемся перенести код!
+          </p>
+
+          <div class="stub-badges">
+            <span class="stub-badge stub-badge--purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Скоро
+            </span>
+            <span class="stub-badge stub-badge--amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              В разработке
+            </span>
+          </div>
+
+          <div class="stub-progress">
+            <div class="stub-progress__label">
+              <span>Готовность платформы</span><span>50%</span>
+            </div>
+            <div class="stub-progress__bar-wrap">
+              <div class="stub-progress__bar-fill" style="width:50%"></div>
+            </div>
+          </div>
+
+          <div class="stub-report">
+            <div class="stub-report__header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Нашли баг?
+            </div>
+            <div class="stub-report__text">
+              Сообщите на <a href="https://t.me/tishteam" target="_blank" class="stub-report__tg">@tishteam</a> — и получите бонусы за помощь!
+            </div>
+          </div>
+
+          <a href="https://t.me/tishteamspace" target="_blank" class="stub-tg-btn">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-2.04 9.613c-.153.678-.555.843-1.125.524l-3.093-2.28-1.492 1.435c-.165.165-.304.304-.623.304l.223-3.163 5.75-5.19c.25-.223-.054-.346-.387-.123l-7.106 4.473-3.06-.957c-.665-.207-.679-.665.138-.984l11.955-4.61c.554-.2 1.038.137.86.958z"/></svg>
+            Следить за обновлениями
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         ADMIN
+    ═══════════════════════════════════════ -->
+    <div class="page-section" id="page-admin">
+      <div class="container"></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     ALL MODALS
+═══════════════════════════════════════════════════ -->
+
+<!-- EDIT PROFILE -->
+<div class="profile-modal" id="editProfileModal">
+  <div class="profile-modal__backdrop" onclick="Profile.closeModal('editProfileModal')"></div>
+  <div class="profile-modal__container">
+    <div class="profile-modal__header">
+      <div class="profile-modal__title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Редактировать
+      </div>
+      <button class="profile-modal__close" onclick="Profile.closeModal('editProfileModal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="profile-modal__body">
+      <div class="form-group"><label class="form-label">Имя</label><input type="text" class="input" id="editName" placeholder="Ваше имя" maxlength="50"></div>
+      <div class="form-group"><label class="form-label">Username</label><input type="text" class="input" id="editUsername" placeholder="username" maxlength="30"></div>
+      <div class="form-group"><label class="form-label">О себе</label><textarea class="textarea" id="editBio" placeholder="О себе..." maxlength="250"></textarea></div>
+      <div class="form-group"><label class="form-label">Интересы</label><div class="profile-tag-selector" id="tagSelector"></div></div>
+    </div>
+    <div class="profile-modal__footer">
+      <button class="btn btn-secondary btn-sm" onclick="Profile.closeModal('editProfileModal')">Отмена</button>
+      <button class="btn btn-primary btn-sm" onclick="Profile.saveEditProfile()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- BANNER -->
+<div class="profile-modal" id="bannerModal">
+  <div class="profile-modal__backdrop" onclick="Profile.closeModal('bannerModal')"></div>
+  <div class="profile-modal__container">
+    <div class="profile-modal__header">
+      <div class="profile-modal__title">Обложка</div>
+      <button class="profile-modal__close" onclick="Profile.closeModal('bannerModal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="profile-modal__body"><div class="banner-options-grid" id="bannerOptions"></div></div>
+  </div>
+</div>
+
+<!-- CUSTOMIZATION -->
+<div class="profile-modal" id="customizationModal">
+  <div class="profile-modal__backdrop" onclick="Profile.closeModal('customizationModal')"></div>
+  <div class="profile-modal__container">
+    <div class="profile-modal__header">
+      <div class="profile-modal__title">Кастомизация</div>
+      <button class="profile-modal__close" onclick="Profile.closeModal('customizationModal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="profile-modal__body">
+      <div class="form-group"><label class="form-label">Цвет акцента</label><div class="accent-color-picker" id="accentColorPicker"></div></div>
+      <div class="form-group"><label class="form-label">Тема</label><div class="theme-options-grid" id="themeOptions"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEW -->
+<div class="profile-modal" id="reviewModal">
+  <div class="profile-modal__backdrop" onclick="Profile.closeModal('reviewModal')"></div>
+  <div class="profile-modal__container">
+    <div class="profile-modal__header">
+      <div class="profile-modal__title">Отзыв</div>
+      <button class="profile-modal__close" onclick="Profile.closeModal('reviewModal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="profile-modal__body">
+      <input type="hidden" id="reviewProductId">
+      <input type="hidden" id="reviewRatingValue" value="5">
+      <p style="font-weight:700;margin-bottom:8px">Товар: <span id="reviewProductName"></span></p>
+      <div class="form-group">
+        <label class="form-label">Оценка</label>
+        <div class="review-stars-input" id="reviewStars">
+          <svg class="review-star active" viewBox="0 0 24 24" onclick="Profile.setReviewRating(1)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="review-star active" viewBox="0 0 24 24" onclick="Profile.setReviewRating(2)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="review-star active" viewBox="0 0 24 24" onclick="Profile.setReviewRating(3)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="review-star active" viewBox="0 0 24 24" onclick="Profile.setReviewRating(4)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="review-star active" viewBox="0 0 24 24" onclick="Profile.setReviewRating(5)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Текст</label><textarea class="textarea" id="reviewText" placeholder="Впечатления..." maxlength="500"></textarea></div>
+    </div>
+    <div class="profile-modal__footer">
+      <button class="btn btn-secondary btn-sm" onclick="Profile.closeModal('reviewModal')">Отмена</button>
+      <button class="btn btn-primary btn-sm" onclick="Profile.submitReview()">Опубликовать</button>
+    </div>
+  </div>
+</div>
+
+<!-- TISHARA SPEND -->
+<div class="profile-modal" id="tisharaSpendModal">
+  <div class="profile-modal__backdrop" onclick="Profile.closeModal('tisharaSpendModal')"></div>
+  <div class="profile-modal__container">
+    <div class="profile-modal__header">
+      <div class="profile-modal__title">Обменять TISHARA</div>
+      <button class="profile-modal__close" onclick="Profile.closeModal('tisharaSpendModal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="profile-modal__body"><div class="tishara-shop-list" id="tisharaShopItems"></div></div>
+  </div>
+</div>
+
+<!-- TISHARA HISTORY -->
+<div class="profile-modal" id="tisharaHistoryModal">
+  <div class="profile-modal__backdrop" onclick="Profile.closeModal('tisharaHistoryModal')"></div>
+  <div class="profile-modal__container">
+    <div class="profile-modal__header">
+      <div class="profile-modal__title">История TISHARA</div>
+      <button class="profile-modal__close" onclick="Profile.closeModal('tisharaHistoryModal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="profile-modal__body"><div class="tishara-history-list" id="tisharaHistoryList"></div></div>
+  </div>
+</div>
+
+<!-- NOTIFICATION SETTINGS -->
+<div class="profile-modal" id="notificationSettingsModal">
+  <div class="profile-modal__backdrop" onclick="Profile.closeModal('notificationSettingsModal')"></div>
+  <div class="profile-modal__container">
+    <div class="profile-modal__header">
+      <div class="profile-modal__title">Уведомления</div>
+      <button class="profile-modal__close" onclick="Profile.closeModal('notificationSettingsModal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="profile-modal__body">
+      <div class="toggle-row">
+        <div><div class="toggle-row__label">Уведомления о покупках</div></div>
+        <label class="toggle-switch"><input type="checkbox" id="notifPurchases" checked><span class="toggle-switch__slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><div class="toggle-row__label">Публичный профиль</div></div>
+        <label class="toggle-switch"><input type="checkbox" id="notifPublicProfile" checked><span class="toggle-switch__slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><div class="toggle-row__label">Показывать историю</div></div>
+        <label class="toggle-switch"><input type="checkbox" id="notifShowHistory" checked><span class="toggle-switch__slider"></span></label>
+      </div>
+    </div>
+    <div class="profile-modal__footer">
+      <button class="btn btn-secondary btn-sm" onclick="Profile.closeModal('notificationSettingsModal')">Отмена</button>
+      <button class="btn btn-primary btn-sm" onclick="Profile.saveNotifSettings()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEVELS -->
+<div class="profile-modal" id="levelsModal">
+  <div class="profile-modal__backdrop" onclick="Profile.closeModal('levelsModal')"></div>
+  <div class="profile-modal__container">
+    <div class="profile-modal__header">
+      <div class="profile-modal__title">Уровни и награды</div>
+      <button class="profile-modal__close" onclick="Profile.closeModal('levelsModal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="profile-modal__body" id="levelsListContainer"></div>
+  </div>
+</div>
+
+<!-- ACHIEVEMENT DETAIL -->
+<div class="profile-modal" id="achievementDetailModal">
+  <div class="profile-modal__backdrop" onclick="Profile.closeModal('achievementDetailModal')"></div>
+  <div class="profile-modal__container">
+    <div class="profile-modal__header">
+      <div class="profile-modal__title">Достижение</div>
+      <button class="profile-modal__close" onclick="Profile.closeModal('achievementDetailModal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="profile-modal__body" id="achievementDetailContent"></div>
+  </div>
+</div>
+
+<!-- CONFIRM RESET -->
+<div class="profile-modal" id="confirmResetModal">
+  <div class="profile-modal__backdrop" onclick="Profile.closeModal('confirmResetModal')"></div>
+  <div class="profile-modal__container" style="max-width:400px">
+    <div class="profile-modal__header">
+      <div class="profile-modal__title">Сброс профиля</div>
+      <button class="profile-modal__close" onclick="Profile.closeModal('confirmResetModal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="profile-modal__body" style="text-align:center">
+      <p style="font-weight:600;margin-bottom:8px">Вы уверены?</p>
+      <p style="color:var(--color-muted);font-size:0.85rem">Все данные будут удалены.</p>
+      <p style="color:#ef4444;font-weight:600;font-size:0.85rem;margin-top:8px">Это нельзя отменить!</p>
+    </div>
+    <div class="profile-modal__footer" style="justify-content:center">
+      <button class="btn btn-secondary btn-sm" onclick="Profile.closeModal('confirmResetModal')">Отмена</button>
+      <button class="btn btn-sm" style="background:#ef4444;color:white;border:none" onclick="Profile.confirmReset()">Удалить всё</button>
+    </div>
+  </div>
+</div>
+
+<!-- GIFTS -->
+<div class="profile-modal" id="giftsModal">
+  <div class="profile-modal__backdrop" onclick="Profile.closeModal('giftsModal')"></div>
+  <div class="profile-modal__container">
+    <div class="profile-modal__header">
+      <div class="profile-modal__title">Мои подарки</div>
+      <button class="profile-modal__close" onclick="Profile.closeModal('giftsModal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="profile-modal__body" id="giftsListContainer"></div>
+  </div>
+</div>
+
+<!-- NFT DETAIL -->
+<div class="profile-modal" id="nftDetailModal">
+  <div class="profile-modal__backdrop" onclick="Profile.closeModal('nftDetailModal')"></div>
+  <div class="profile-modal__container" style="max-width:520px">
+    <div class="profile-modal__header">
+      <div class="profile-modal__title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
+        NFT Детали
+      </div>
+      <button class="profile-modal__close" onclick="Profile.closeModal('nftDetailModal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="profile-modal__body" id="nftDetailContent"></div>
+  </div>
+</div>
+
+<!-- NFT CUSTOMIZATION -->
+<div class="profile-modal" id="nftCustomizationModal">
+  <div class="profile-modal__backdrop" onclick="Profile.closeModal('nftCustomizationModal')"></div>
+  <div class="profile-modal__container" style="max-width:600px">
+    <div class="profile-modal__header">
+      <div class="profile-modal__title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
+        NFT Кастомизация профиля
+      </div>
+      <button class="profile-modal__close" onclick="Profile.closeModal('nftCustomizationModal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="profile-modal__body" id="nftCustomizationContent"></div>
+    <div class="profile-modal__footer">
+      <button class="btn btn-secondary btn-sm" onclick="Profile.closeModal('nftCustomizationModal')">Отмена</button>
+      <button class="btn btn-primary btn-sm" onclick="Profile.saveNftCustomization()">Применить</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="profile-modal" id="cartModal">
+  <div class="profile-modal__backdrop" onclick="Profile.closeModal('cartModal')"></div>
+  <div class="profile-modal__container" style="max-width:560px">
+    <div class="profile-modal__header">
+      <div class="profile-modal__title">Корзина</div>
+      <button class="profile-modal__close" onclick="Profile.closeModal('cartModal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="profile-modal__body" id="cartModalContent"></div>
+  </div>
+</div>
+
+<!-- NFT CASE DETAIL -->
+<div class="profile-modal" id="nftCaseDetailModal">
+  <div class="profile-modal__backdrop" onclick="NftShop.closeCaseDetail()"></div>
+  <div class="profile-modal__container" style="max-width:480px">
+    <div class="profile-modal__header">
+      <div class="profile-modal__title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 12 20 22 4 22 4 12"/>
+          <rect x="2" y="7" width="20" height="5"/>
+          <line x1="12" y1="22" x2="12" y2="7"/>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+        </svg>
+        Детали кейса
+      </div>
+      <button class="profile-modal__close" onclick="NftShop.closeCaseDetail()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="profile-modal__body" id="nftCaseDetailContent"></div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div id="toastContainer" style="position:fixed;top:90px;right:24px;z-index:600;display:flex;flex-direction:column;gap:8px;pointer-events:auto;"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════════════════ -->
+<script src="js/security.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+<script src="catalog/catalog.js"></script>
+<script src="profile/profile.js"></script>
+<script src="js/review-counts.js"></script>
+<script src="chat/chat.js"></script>
+<script src="partners/partners.js"></script>
+<script src="referrals/referrals.js"></script>
+<script src="subscription/subscription.js"></script>
+<script src="nft-shop/nft-shop.js"></script>
+<script src="news/news.js"></script>
+<script src="admin/admin-main.js"></script>
+<script src="admin/admin-dashboard.js"></script>
+<script src="admin/admin-catalog.js"></script>
+<script src="admin/admin-nft.js"></script>
+<script src="admin/admin-users.js"></script>
+<script src="admin/admin-orders.js"></script>
+<script src="admin/admin-achievements.js"></script>
+<script src="admin/admin-reviews.js"></script>
+<script src="admin/admin-notifications.js"></script>
+<script src="admin/admin-referrals.js"></script>
+<script src="admin/admin-settings.js"></script>
+<script src="admin/admin-analytics.js"></script>
+
+<script>
+/* ===== NOTIFICATIONS MODULE ===== */
+const Notifications = (() => {
+  const STORAGE_KEY = 'tish_notifications';
+  let _list = [];
+  let _open = false;
+
+  function _initDemo() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      _list = JSON.parse(saved);
+    } else {
+      _list = [
+        { id: 1, icon: '🎉', title: 'Добро пожаловать!',  text: 'Рады видеть вас в Tish Store',              time: 'Только что',  unread: true  },
+        { id: 2, icon: '🛍️', title: 'Новые товары',       text: 'В каталоге появились свежие дизайны',       time: '5 мин назад', unread: true  },
+        { id: 3, icon: '💎', title: 'NFT Магазин',        text: 'Скоро открытие NFT-магазина!',              time: '1 час назад', unread: false },
+      ];
+      _save();
+    }
+    _updateDot();
+  }
+
+  function _save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(_list));
+  }
+
+  function _updateDot() {
+    const dot = document.getElementById('notifDot');
+    const unread = _list.filter(n => n.unread).length;
+    if (dot) {
+      dot.style.display = unread > 0 ? '' : 'none';
+      dot.textContent   = unread > 0 ? unread : '';
+    }
+  }
+
+  function _render() {
+    const body = document.getElementById('notifPanelBody');
+    if (!body) return;
+    if (_list.length === 0) {
+      body.innerHTML = `<div class="notif-panel__empty">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        Уведомлений пока нет
+      </div>`;
+      return;
+    }
+    body.innerHTML = _list.map(n => `
+      <div class="notif-item ${n.unread ? 'is-unread' : ''}" onclick="Notifications.markRead(${n.id})">
+        <div class="notif-item__icon">${n.icon}</div>
+        <div class="notif-item__body">
+          <div class="notif-item__title">${n.title}</div>
+          <div class="notif-item__text">${n.text}</div>
+        </div>
+        <div class="notif-item__time">${n.time}</div>
+      </div>
+    `).join('');
+  }
+
+  function toggle() { _open ? close() : open(); }
+
+  function open() {
+    _open = true;
+    const panel   = document.getElementById('notifPanel');
+    const overlay = document.getElementById('notifOverlay');
+    if (panel)   panel.classList.add('is-open');
+    if (overlay) overlay.classList.add('is-open');
+    _render();
+  }
+
+  function close() {
+    _open = false;
+    const panel   = document.getElementById('notifPanel');
+    const overlay = document.getElementById('notifOverlay');
+    if (panel)   panel.classList.remove('is-open');
+    if (overlay) overlay.classList.remove('is-open');
+  }
+
+  function markRead(id) {
+    const n = _list.find(x => x.id === id);
+    if (n) { n.unread = false; _save(); _updateDot(); _render(); }
+  }
+
+  function markAllRead() {
+    _list.forEach(n => n.unread = false);
+    _save(); _updateDot(); _render();
+  }
+
+  function push(icon, title, text) {
+    const n = { id: Date.now(), icon: icon || '🔔', title: title || 'Уведомление', text: text || '', time: 'Только что', unread: true };
+    _list.unshift(n);
+    if (_list.length > 50) _list = _list.slice(0, 50);
+    _save(); _updateDot();
+    if (_open) _render();
+  }
+
+  document.addEventListener('DOMContentLoaded', _initDemo);
+  return { toggle, open, close, markRead, markAllRead, push };
+})();
+
+/* ===== PRELOADER ===== */
+(() => {
+  const bar       = document.getElementById('preloaderBar');
+  const preloader = document.getElementById('preloader');
+  let p = 0;
+  const iv = setInterval(() => {
+    p += Math.random() * 15 + 5;
+    if (p >= 100) {
+      p = 100;
+      clearInterval(iv);
+      setTimeout(() => preloader.classList.add('is-hidden'), 300);
+    }
+    bar.style.width = p + '%';
+  }, 120);
+})();
+
+/* ===== CURSOR LIGHT ===== */
+(() => {
+  const l = document.getElementById('cursorLight');
+  if (!l || window.matchMedia('(hover:none)').matches) {
+    if (l) l.style.display = 'none';
+    return;
+  }
+  document.addEventListener('mousemove', e => {
+    l.style.left = e.clientX + 'px';
+    l.style.top  = e.clientY + 'px';
+  });
+})();
+
+/* ===== SCROLL PROGRESS ===== */
+window.addEventListener('scroll', () => {
+  const p = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('scrollProgress').style.width = (p > 0 ? (window.scrollY / p) * 100 : 0) + '%';
+}, { passive: true });
+
+/* ===== BUTTON RIPPLE ===== */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.btn');
+  if (!btn) return;
+  const r    = document.createElement('span');
+  r.className = 'btn__ripple';
+  const rect = btn.getBoundingClientRect();
+  const s    = Math.max(rect.width, rect.height);
+  r.style.width  = r.style.height = s + 'px';
+  r.style.left   = (e.clientX - rect.left - s / 2) + 'px';
+  r.style.top    = (e.clientY - rect.top  - s / 2) + 'px';
+  btn.appendChild(r);
+  r.addEventListener('animationend', () => r.remove());
+});
+
+/* ===== SIDEBAR TOGGLE ===== */
+function toggleSidebarGlobal() {
+  document.body.classList.toggle('sidebar-hidden');
+  localStorage.setItem('sidebar-hidden', document.body.classList.contains('sidebar-hidden'));
+}
+if (localStorage.getItem('sidebar-hidden') === 'true') {
+  document.body.classList.add('sidebar-hidden');
+}
+</script>
+</body>
+</html>

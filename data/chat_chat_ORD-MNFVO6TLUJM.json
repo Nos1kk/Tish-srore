@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1775037803410,
+    "from": "system",
+    "type": "system",
+    "text": "Работа начата!"
+  },
+  {
+    "id": 1775037807722,
+    "from": "admin",
+    "type": "invoice",
+    "invoiceAmount": 10000,
+    "text": "а",
+    "time": "13:03",
+    "read": true,
+    "reactions": {}
+  },
+  {
+    "id": 1775037817862,
+    "from": "user",
+    "type": "text",
+    "text": "Оплатил $10000!",
+    "time": "13:03",
+    "reactions": {}
+  },
+  {
+    "id": 1775037817863,
+    "from": "system",
+    "type": "system",
+    "text": "Оплата $10000 отправлена"
+  },
+  {
+    "id": 1775037842037,
+    "from": "system",
+    "type": "system",
+    "text": "Заказ завершён!"
+  },
+  {
+    "id": 1775037842038,
+    "from": "admin",
+    "type": "text",
+    "text": "Заказ завершён! Вы можете оставить отзыв (по желанию).",
+    "time": "13:04",
+    "read": true,
+    "reactions": {}
+  }
+]

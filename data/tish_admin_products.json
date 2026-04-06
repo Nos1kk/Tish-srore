@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1774969119647,
+    "title": "ааа",
+    "category": "Видео",
+    "categorySlug": "video",
+    "price": 15000,
+    "priceRub": 15000,
+    "priceUsd": 150,
+    "oldPrice": 25000,
+    "oldPriceRub": 25000,
+    "oldPriceUsd": 250,
+    "prepayPrice": 500,
+    "prepayPriceRub": 500,
+    "prepayPriceUsd": 50,
+    "executor": "выава",
+    "executorRole": "вавыа",
+    "description": "ауа",
+    "badge": "new",
+    "features": [
+      "круто бро"
+    ],
+    "gradient": "linear-gradient(135deg, #8b5cf6, #d946ef)",
+    "media": [
+      {
+        "url": "/uploads/product_1774969114826_imm364.jpg",
+        "name": "7bcf049471cbe01d811e7a5e0f58dd9a.jpg",
+        "type": "image",
+        "size": 194960,
+        "filename": "product_1774969114826_imm364.jpg"
+      }
+    ],
+    "active": true,
+    "rating": 5,
+    "sales": 0,
+    "createdAt": "2026-03-31T14:58:39.647Z"
+  },
+  {
+    "id": 1774865334821,
+    "title": "ыаыцваыв",
+    "category": "Веб / IT",
+    "categorySlug": "web",
+    "currency": "RUB",
+    "price": 111,
+    "oldPrice": null,
+    "prepayPrice": 11,
+    "executor": "аыаыва",
+    "executorRole": "аывавыа",
+    "description": "аывавыа",
+    "badge": "hot",
+    "features": [
+      "упап"
+    ],
+    "gradient": "linear-gradient(135deg, #8b5cf6, #d946ef)",
+    "media": [
+      {
+        "url": "/uploads/product_1774865314478_v0fwnn.mp4",
+        "name": "2026-03-05 23-59-49.mp4",
+        "type": "video",
+        "size": 3509502,
+        "filename": "product_1774865314478_v0fwnn.mp4"
+      },
+      {
+        "url": "/uploads/product_1774865332144_a87yf7.mp4",
+        "name": "2025-12-30 11-16-57.mp4",
+        "type": "video",
+        "size": 9762489,
+        "filename": "product_1774865332144_a87yf7.mp4"
+      }
+    ],
+    "active": true,
+    "rating": 5,
+    "sales": 0,
+    "createdAt": "2026-03-30T10:08:54.821Z"
+  },
+  {
+    "id": 1774864625489,
+    "title": "а",
+    "category": "Веб / IT",
+    "categorySlug": "web",
+    "currency": "RUB",
+    "price": 15000,
+    "oldPrice": 20000,
+    "prepayPrice": 5000,
+    "executor": "папа",
+    "executorRole": "отец",
+    "description": "остров эпштейна",
+    "badge": "new",
+    "features": [
+      "круто"
+    ],
+    "gradient": "linear-gradient(135deg, #8b5cf6, #d946ef)",
+    "media": [
+      {
+        "url": "/uploads/product_1774864548863_zqhgnj.png",
+        "name": "gemini-3-pro-image-preview-2k_a_render_of_a_modern_l (1).png",
+        "type": "image",
+        "size": 4767821,
+        "filename": "product_1774864548863_zqhgnj.png"
+      }
+    ],
+    "active": true,
+    "rating": 5,
+    "sales": 0,
+    "createdAt": "2026-03-30T09:57:05.489Z"
+  }
+]

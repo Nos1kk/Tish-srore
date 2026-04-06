@@ -1,0 +1,160 @@
+{
+  "name": "",
+  "username": "",
+  "bio": "",
+  "avatar": null,
+  "verified": false,
+  "level": 1,
+  "xp": 95,
+  "maxXp": 100,
+  "tishara": 35,
+  "tags": [],
+  "accentColor": "#8b5cf6",
+  "profileTheme": "default",
+  "bannerStyle": "gradient-1",
+  "purchases": [
+    {
+      "id": 1774973296599,
+      "name": "🚨 ddd",
+      "price": 100,
+      "date": "2026-03-31",
+      "category": "UI/UX",
+      "gradient": "linear-gradient(135deg, #ef4444, #f97316)",
+      "downloaded": false,
+      "reviewed": false
+    }
+  ],
+  "favorites": [],
+  "browsingHistory": [
+    {
+      "id": 1774864625489,
+      "name": "а",
+      "time": "Только что",
+      "gradient": "linear-gradient(135deg, #8b5cf6, #d946ef)"
+    },
+    {
+      "id": 1774865334821,
+      "name": "ыаыцваыв",
+      "time": "Только что",
+      "gradient": "linear-gradient(135deg, #8b5cf6, #d946ef)"
+    },
+    {
+      "id": 1774969119647,
+      "name": "ааа",
+      "time": "Только что",
+      "gradient": "linear-gradient(135deg, #8b5cf6, #d946ef)"
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1775039444738,
+      "productId": null,
+      "product": "",
+      "rating": 5,
+      "text": "в",
+      "date": "2026-04-01",
+      "status": "rejected",
+      "rejectReason": "inappropriate",
+      "rejectComment": "а"
+    },
+    {
+      "id": 1775037850252,
+      "productId": null,
+      "product": "",
+      "rating": 5,
+      "text": "аааа",
+      "date": "2026-04-01",
+      "status": "approved"
+    },
+    {
+      "id": 1774987810450,
+      "productId": null,
+      "product": "",
+      "rating": 5,
+      "text": "вввввв",
+      "date": "2026-03-31",
+      "status": "approved"
+    },
+    {
+      "id": 1774973909408,
+      "productId": null,
+      "product": "",
+      "rating": 5,
+      "text": "круто",
+      "date": "2026-03-31",
+      "status": "approved"
+    }
+  ],
+  "referrals": {
+    "invited": 0,
+    "earned": 0,
+    "link": "tish.store/ref/TISH-VWD825",
+    "myCode": "TISH-VWD825",
+    "usedCodes": [],
+    "history": []
+  },
+  "tisharaHistory": [
+    {
+      "type": "Отзыв",
+      "label": "Отзыв",
+      "value": 5,
+      "date": "2026-04-01"
+    },
+    {
+      "type": "Отзыв",
+      "label": "Отзыв",
+      "value": 5,
+      "date": "2026-04-01"
+    },
+    {
+      "type": "Отзыв",
+      "label": "Отзыв",
+      "value": 5,
+      "date": "2026-03-31"
+    },
+    {
+      "type": "Первый отзыв",
+      "label": "Первый отзыв",
+      "value": 5,
+      "date": "2026-03-31"
+    },
+    {
+      "type": "Отзыв",
+      "label": "Отзыв",
+      "value": 5,
+      "date": "2026-03-31"
+    },
+    {
+      "type": "Первая покупка",
+      "label": "Первая покупка",
+      "value": 10,
+      "date": "2026-03-31"
+    }
+  ],
+  "discounts": [],
+  "stats": {
+    "purchases": 1,
+    "referrals": 0,
+    "spent": 100,
+    "rating": 0
+  },
+  "settings": {
+    "notifications": true,
+    "publicProfile": true,
+    "showHistory": true
+  },
+  "joinDate": "2026-03-31T14:31:32.457Z",
+  "achievements": [
+    "first_purchase",
+    "first_review"
+  ],
+  "nftCollection": [],
+  "nftProfileSettings": {
+    "headerNfts": [],
+    "nicknameNft": null,
+    "headerBgColor": null,
+    "headerBgSticker": null,
+    "textColor": null
+  },
+  "region": "RU"
+}
