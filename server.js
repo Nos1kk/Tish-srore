@@ -9,8 +9,8 @@ const path = require('path');
 const cors = require('cors');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
-const DATA_DIR = path.join(__dirname, 'data');
+const PORT = process.env.PORT || 80;
+const DATA_DIR = process.env.DATA_DIR || path.join('/data');
 
 // Ensure data directory exists
 if (!fs.existsSync(DATA_DIR)) {
