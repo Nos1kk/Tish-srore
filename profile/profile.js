@@ -274,8 +274,8 @@ const Profile = (() => {
         } catch(e) {}
     }
     function load(){
-        try{const s=localStorage.getItem('tish_profile');userData=s?{...DEFAULT_USER,...JSON.parse(s)}:{...DEMO_USER};}
-        catch(e){userData={...DEMO_USER};}
+        try{const s=localStorage.getItem('tish_profile');userData=s?{...DEFAULT_USER,...JSON.parse(s)}:{...DEFAULT_USER};}
+        catch(e){userData={...DEFAULT_USER};}
         if(!userData.referrals)userData.referrals={invited:0,earned:0,link:'',myCode:'',usedCodes:[],history:[]};
         if(!userData.referrals.usedCodes)userData.referrals.usedCodes=[];
         if(!userData.referrals.myCode)userData.referrals.myCode=genCode();
@@ -396,27 +396,6 @@ const Profile = (() => {
     // ===== LEVELS =====
     function openLevelsModal(){const c=document.getElementById('levelsListContainer');if(!c)return;c.innerHTML=LEVEL_REWARDS.map(l=>`<div class="level-row ${l.level===userData.level?'current':''} ${l.level<userData.level?'completed':''} ${l.level>userData.level?'locked':''}"><div class="level-row__num">${l.level}</div><div class="level-row__info"><div class="level-row__name">${l.name}</div><div class="level-row__reward">${l.reward}</div></div><div class="level-row__status">${l.level<userData.level?'✅':l.level===userData.level?'← Вы':'🔒'}</div></div>`).join('');openModal('levelsModal');}
 
-    // ===== ACHIEVEMENT DETAIL =====
-    function openAchDetail(achId){
-        const a=ALL_ACHIEVEMENTS.find(x=>x.id===achId);if(!a)return;
-        const unlocked=userData.achievements.includes(a.id);
-        let progress=unlocked?100:0;
-        if(!unlocked){
-            if(a.id==='ten_purchases')progress=Math.min(100,(userData.stats.purchases/10)*100);
-            else if(a.id==='fifty_favorites')progress=Math.min(100,((userData.favorites||[]).length/50)*100);
-            else if(a.id==='community_friend')progress=Math.min(100,((userData.referrals?.invited||0)/20)*100);
-            else if(a.id==='expert_reviewer')progress=Math.min(100,(userData.reviews.length/20)*100);
-            else if(a.id==='big_spender')progress=Math.min(100,(userData.stats.spent/500)*100);
-            else if(a.id==='first_purchase')progress=userData.stats.purchases>=1?100:0;
-            else if(a.id==='first_review')progress=userData.reviews.length>=1?100:0;
-            else if(a.id==='first_nft')progress=(userData.nftCollection||[]).length>=1?100:0;
-            else if(a.id==='profile_complete')progress=([userData.name,userData.avatar,userData.bio,(userData.tags||[]).length>0].filter(Boolean).length/4)*100;
-        }
-        const c=document.getElementById('achievementDetailContent');if(!c)return;
-        c.innerHTML=`<div style="text-align:center;padding:20px 0"><div style="width:70px;height:70px;margin:0 auto 16px;border-radius:16px;background:${unlocked?'linear-gradient(135deg,var(--purple-500),var(--magenta-500))':'var(--color-bg-muted)'};display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="${unlocked?'white':'var(--color-muted)'}" stroke-width="2" style="width:32px;height:32px">${I[a.icon]||''}</svg></div><h3 style="font-family:var(--font-mono);font-weight:700;font-size:1.1rem;margin-bottom:4px">${a.name}</h3><p style="color:var(--color-muted);font-size:0.88rem;margin-bottom:16px">${a.description}</p>${unlocked?'<div style="color:var(--color-success);font-weight:700">✅ Разблокировано</div>':`<div><div style="height:8px;background:var(--purple-100);border-radius:8px;overflow:hidden"><div style="height:100%;width:${progress}%;background:linear-gradient(90deg,var(--purple-500),var(--magenta-500));border-radius:8px"></div></div><div style="font-size:0.75rem;color:var(--color-muted);margin-top:4px">${Math.round(progress)}%</div></div>`}<div style="display:flex;gap:16px;justify-content:center;margin-top:16px"><div><div style="font-family:var(--font-mono);font-weight:800;color:var(--purple-600)">+${a.xp}</div><div style="font-size:0.68rem;color:var(--color-muted)">XP</div></div><div><div style="font-family:var(--font-mono);font-weight:800;color:var(--purple-600)">+${a.tishara}</div><div style="font-size:0.68rem;color:var(--color-muted)">TISHARA</div></div></div></div>`;
-        openModal('achievementDetailModal');
-    }
-
     // ===== REVIEWS =====
     function openWriteReview(pid, productName, orderId) {
         _pendingReviewOrderId = orderId || null;
@@ -503,20 +482,48 @@ const Profile = (() => {
     function openGiftsModal(){
         const c=document.getElementById('giftsListContainer');if(!c)return;
         const g=userData.discounts||[];
-        c.innerHTML=g.length===0?`<div class="profile-empty"><div class="profile-empty__icon">${ic('gift')}</div><div class="profile-empty__title">Нет подарков</div><div class="profile-empty__desc">Обменяйте TISHARA на скидки!</div><button class="btn btn-primary btn-sm" onclick="Profile.closeModal('giftsModal');Profile.openSpendTishara()">Магазин TISHARA</button></div>`:
-        g.map(d=>`<div class="gift-item ${d.active?'':'used'}"><div class="gift-item__badge">${d.percent?d.percent+'%':'🎁'}</div><div class="gift-item__info"><div class="gift-item__name">${d.name}</div><div class="gift-item__source">От: ${d.source||'TISH STORE'}</div>${d.code?`<div class="gift-item__code">Код: ${d.code}</div>`:''}</div><div class="gift-item__status">${d.active?'✅':'Использован'}</div></div>`).join('');
+        if(g.length===0){
+            c.innerHTML=`<div class="profile-empty"><div class="profile-empty__icon">${ic('gift')}</div><div class="profile-empty__title">Нет подарков</div><div class="profile-empty__desc">Обменяйте TISHARA на скидки!</div><button class="btn btn-primary btn-sm" onclick="Profile.closeModal('giftsModal');Profile.openSpendTishara()">Магазин TISHARA</button></div>`;
+        } else {
+            c.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px">${g.map(d=>{
+                const isActive=d.active;
+                const gradients=['linear-gradient(135deg,#8b5cf6,#d946ef)','linear-gradient(135deg,#3b82f6,#06b6d4)','linear-gradient(135deg,#f97316,#ec4899)','linear-gradient(135deg,#22c55e,#14b8a6)'];
+                const grad=gradients[Math.abs(((d.id||0)%gradients.length))];
+                return`<div style="background:var(--color-bg-card);border-radius:16px;border:1px solid ${isActive?'rgba(139,92,246,0.15)':'rgba(255,255,255,0.05)'};overflow:hidden;opacity:${isActive?'1':'0.5'};transition:all 0.3s">
+                    <div style="height:6px;background:${isActive?grad:'var(--color-bg-muted)'}"></div>
+                    <div style="padding:16px">
+                        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+                            <div style="width:44px;height:44px;border-radius:12px;background:${isActive?grad:'var(--color-bg-muted)'};display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                                <span style="font-size:1.1rem;${isActive?'':'filter:grayscale(1)'}">${d.percent?'%':'🎁'}</span>
+                            </div>
+                            <div style="flex:1;min-width:0">
+                                <div style="font-weight:700;font-size:0.9rem;margin-bottom:2px">${d.name}</div>
+                                <div style="font-size:0.72rem;color:var(--color-muted)">От: ${d.source||'TISH STORE'}</div>
+                            </div>
+                            <div style="padding:4px 10px;border-radius:20px;font-size:0.65rem;font-weight:700;background:${isActive?'rgba(34,197,94,0.1)':'rgba(255,255,255,0.05)'};color:${isActive?'#22c55e':'var(--color-muted)'}">${isActive?'Активна':'Использован'}</div>
+                        </div>
+                        ${d.code?`<div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(139,92,246,0.05);border-radius:10px;border:1px dashed rgba(139,92,246,0.15)">
+                            <span style="font-family:var(--font-mono);font-size:0.82rem;font-weight:700;letter-spacing:0.05em;flex:1">${d.code}</span>
+                            ${isActive?`<button onclick="event.stopPropagation();App.copyToClipboard('${d.code}')" style="background:none;border:none;cursor:pointer;padding:4px;color:var(--purple-500)">${ic('copy')}</button>`:''}
+                        </div>`:''}
+                    </div>
+                </div>`;
+            }).join('')}</div>`;
+        }
         openModal('giftsModal');
     }
 
     // ===== REFERRAL =====
     function applyRefCode(){
         const inp=document.getElementById('referralCodeInput');if(!inp)return;
-        const code=inp.value.trim().toUpperCase();
-        if(!code){App.showToast('Введите код','warning');return;}
-        if(code===userData.referrals.myCode){App.showToast('Нельзя свой код','error');return;}
-        if(userData.referrals.usedCodes.includes(code)){App.showToast('Уже использован','warning');return;}
+        const code=inp.value.trim().toUpperCase().replace(/[^A-Z0-9\-]/g,'');
+        if(!code||code.length<4){App.showToast('Введите код (мин. 4 символа)','warning');return;}
+        if(!userData.referrals)userData.referrals={invited:0,earned:0,link:'',myCode:'',usedCodes:[],history:[]};
+        if(!userData.referrals.usedCodes)userData.referrals.usedCodes=[];
+        if(code===userData.referrals.myCode){App.showToast('Нельзя использовать свой код','error');return;}
+        if(userData.referrals.usedCodes.includes(code)){App.showToast('Этот код уже использован','warning');return;}
         userData.referrals.usedCodes.push(code);addTishara(30,'Код: '+code);addXP(20);inp.value='';save();renderAll();
-        App.showToast('Код применён! +30 ✦','success');
+        App.showToast('Код применён! +30 TISHARA ✦','success');
     }
     function editMyRefCode(){
         const nc=prompt('Новый код (6-12 символов):',userData.referrals.myCode);if(!nc)return;
@@ -526,7 +533,7 @@ const Profile = (() => {
     function copyRefLink(){const inp=document.querySelector('#page-profile .referral-link-input');if(inp)App.copyToClipboard(inp.value);}
 
     // ===== SETTINGS =====
-    function openSettings(t){switch(t){case'edit':openEditProfile();break;case'security':App.showToast('В разработке 🔒','info');break;case'notifications':openNotifSet();break;case'customization':openCustomizationModal();break;}}
+    function openSettings(t){switch(t){case'edit':openEditProfile();break;case'security':App.showToast('В разработке 🔒','info');break;case'notifications':openNotifSet();break;case'customization':openCustomizationModal();break;case'logout':if(typeof Auth!=='undefined'&&Auth.logout){Auth.logout();}break;}}
     function openNotifSet(){document.getElementById('notifPurchases').checked=userData.settings.notifications;document.getElementById('notifPublicProfile').checked=userData.settings.publicProfile;document.getElementById('notifShowHistory').checked=userData.settings.showHistory;openModal('notificationSettingsModal');}
     function saveNotifSettings(){userData.settings.notifications=document.getElementById('notifPurchases').checked;userData.settings.publicProfile=document.getElementById('notifPublicProfile').checked;userData.settings.showHistory=document.getElementById('notifShowHistory').checked;save();closeModal('notificationSettingsModal');App.showToast('Сохранено ✅','success');}
     function resetProfile(){openModal('confirmResetModal');}
@@ -1043,6 +1050,7 @@ const Profile = (() => {
         const bi=document.querySelector('#page-profile .profile-bio');if(bi)bi.textContent=userData.bio||'Нажмите «Редактировать»';
         const lb=document.querySelector('#page-profile .profile-level-badge');if(lb)lb.textContent=`Ур. ${userData.level} — ${getLvl(userData.level)}`;
         const vr=document.querySelector('#page-profile .profile-verified');if(vr)vr.style.display=userData.verified?'':'none';
+        const ab=document.querySelector('#page-profile .profile-admin-badge');if(ab)ab.style.display=localStorage.getItem('tish_admin_auth')==='true'?'inline-block':'none';
         const tg=document.querySelector('#page-profile .profile-tags');
         if(tg)tg.innerHTML=(userData.tags||[]).length>0?(userData.tags||[]).map(t=>`<span class="profile-tag">${t}</span>`).join(''):'<span class="profile-tag" style="opacity:0.5;cursor:pointer" onclick="Profile.openEditProfile()">+ Интересы</span>';
         const sr=document.querySelector('#page-profile .profile-stats-row');
@@ -1088,7 +1096,10 @@ const Profile = (() => {
                     }
                 }
             });
-            if (changed) localStorage.setItem('tish_orders', JSON.stringify(orders));
+            if (changed) {
+                localStorage.setItem('tish_orders', JSON.stringify(orders));
+                if (typeof Storage !== 'undefined' && Storage.set) Storage.set('tish_orders', orders);
+            }
         } catch(e) {}
         const orders=JSON.parse(localStorage.getItem('tish_orders')||'[]');
         const cntEl=document.getElementById('ordersCount');
@@ -1156,9 +1167,34 @@ const Profile = (() => {
         const c=document.getElementById('recommendationsScroll');if(!c)return;
         const cp=typeof Catalog!=='undefined'&&Catalog.getProducts?Catalog.getProducts():[];
         const owned=new Set(userData.purchases.map(p=>p.id));
-        const recs=cp.filter(p=>!owned.has(p.id)).slice(0,5);
-        if(recs.length===0){c.innerHTML='<div style="padding:20px;text-align:center;color:var(--color-muted)">Всё куплено! 🎉</div>';return;}
-        c.innerHTML=recs.map(r=>`<div class="recommend-card" onclick="Profile.openPurchase(${r.id})"><div class="recommend-card__preview" style="background:${r.gradient}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg><span class="recommend-card__reason">${r.badge?r.badge.toUpperCase():'Для вас'}</span></div><div class="recommend-card__info"><div class="recommend-card__name">${r.title}</div><div class="recommend-card__price">$${r.price}</div></div></div>`).join('');
+        const available=cp.filter(p=>!owned.has(p.id));
+        if(available.length===0){c.innerHTML='<div style="padding:20px;text-align:center;color:var(--color-muted)">Всё куплено! 🎉</div>';return;}
+        
+        // Get cart items for smarter recommendations
+        const cartItems=typeof Cart!=='undefined'&&Cart.getItems?Cart.getItems():[];
+        const cartCategories=new Set(cartItems.map(ci=>ci.category).filter(Boolean));
+        const cartPriceAvg=cartItems.length>0?cartItems.reduce((s,ci)=>s+(ci.price||0),0)/cartItems.length:0;
+        
+        // Score each available product
+        const scored=available.map(p=>{
+            let score=0;
+            // Category match with cart
+            if(cartCategories.has(p.category))score+=10;
+            // Similar price range to cart average
+            if(cartPriceAvg>0&&Math.abs(p.price-cartPriceAvg)<cartPriceAvg*0.5)score+=5;
+            // Has a badge (popular/new/etc)
+            if(p.badge)score+=3;
+            // Add randomness to keep it fresh
+            score+=Math.random()*2;
+            return{...p,score};
+        });
+        scored.sort((a,b)=>b.score-a.score);
+        const recs=scored.slice(0,6);
+        
+        c.innerHTML=recs.map(r=>{
+            const reason=cartCategories.has(r.category)?'Похоже на корзину':(r.badge?r.badge.toUpperCase():'Для вас');
+            return`<div class="recommend-card" onclick="Profile.openPurchase(${r.id})"><div class="recommend-card__preview" style="background:${r.gradient}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg><span class="recommend-card__reason">${reason}</span></div><div class="recommend-card__info"><div class="recommend-card__name">${r.title}</div><div class="recommend-card__price">$${r.price}</div></div></div>`;
+        }).join('');
     }
 
     function renderReviews(){
@@ -1215,6 +1251,25 @@ const Profile = (() => {
         obs();
     }
 
+    function getAchProgress(a) {
+        const u = userData.achievements.includes(a.id);
+        if (u) return { pct: 100, text: 'Выполнено' };
+        let pct = 0, text = '';
+        if (a.id==='ten_purchases') { const c=userData.stats.purchases; pct=Math.min(100,(c/10)*100); text=`${c}/10`; }
+        else if (a.id==='fifty_favorites') { const c=(userData.favorites||[]).length; pct=Math.min(100,(c/50)*100); text=`${c}/50`; }
+        else if (a.id==='community_friend') { const c=userData.referrals?.invited||0; pct=Math.min(100,(c/20)*100); text=`${c}/20`; }
+        else if (a.id==='expert_reviewer') { const c=userData.reviews.length; pct=Math.min(100,(c/20)*100); text=`${c}/20`; }
+        else if (a.id==='big_spender') { const c=userData.stats.spent; pct=Math.min(100,(c/500)*100); text=`$${c}/$500`; }
+        else if (a.id==='first_purchase') { pct=userData.stats.purchases>=1?100:0; text=pct?'✓':'0/1'; }
+        else if (a.id==='first_review') { pct=userData.reviews.length>=1?100:0; text=pct?'✓':'0/1'; }
+        else if (a.id==='first_nft') { const c=(userData.nftCollection||[]).length; pct=c>=1?100:0; text=pct?'✓':'0/1'; }
+        else if (a.id==='profile_complete') { const checks=[userData.name,userData.avatar,userData.bio,(userData.tags||[]).length>0]; const d=checks.filter(Boolean).length; pct=(d/4)*100; text=`${d}/4`; }
+        else if (a.id==='ui_hunter') { const c=userData.purchases.filter(p=>p.category==='UI Kit').length; pct=Math.min(100,(c/3)*100); text=`${c}/3`; }
+        else if (a.id==='icon_lover') { const c=userData.purchases.filter(p=>p.category==='Иконки').length; pct=Math.min(100,(c/3)*100); text=`${c}/3`; }
+        else if (a.id==='motion_explorer') { const c=userData.purchases.filter(p=>p.category==='Motion').length; pct=Math.min(100,(c/3)*100); text=`${c}/3`; }
+        return { pct: Math.round(pct), text };
+    }
+
     function renderAch(){
         const c=document.getElementById('achievementsGrid');if(!c)return;
         const unlocked = userData.achievements.length;
@@ -1223,10 +1278,16 @@ const Profile = (() => {
         c.innerHTML=ALL_ACHIEVEMENTS.map((a,i)=>{
             const u=userData.achievements.includes(a.id);
             const r = getRarityForAch(a);
-            return`<div class="achievement ${u?'':'achievement--locked'} ${a.rare&&u?'achievement--rare':''} p-reveal p-reveal-delay-${Math.min(i+1,12)}" onclick="Profile.openAchDetail('${a.id}')" style="cursor:pointer" data-tooltip="${a.description}">
-                <div class="achievement__icon">${u?ic(a.icon):ic('lock')}</div>
+            const prog = getAchProgress(a);
+            return`<div class="achievement ${u?'achievement--unlocked':'achievement--locked'} ${a.rare&&u?'achievement--rare':''} p-reveal p-reveal-delay-${Math.min(i+1,12)}" onclick="Profile.openAchDetail('${a.id}')" style="cursor:pointer" data-tooltip="${a.description}">
+                ${a.rare?'<span class="achievement__rare-badge">⭐</span>':''}
+                <div class="achievement__icon">${ic(a.icon)}</div>
                 <span class="achievement__name">${a.name}</span>
-                ${u ? '' : `<span class="achievement__reward-hint">+${a.xp} XP</span>`}
+                ${u ? `<span class="achievement__check">✓</span>` : `
+                    <div class="achievement__progress"><div class="achievement__progress-bar" style="width:${prog.pct}%"></div></div>
+                    <span class="achievement__progress-text">${prog.text}</span>
+                `}
+                <span class="achievement__reward">${u?'':'+'} ${a.xp} XP · ${a.tishara} ✦</span>
             </div>`;
         }).join('');
         
@@ -1509,7 +1570,7 @@ const Profile = (() => {
             copyReferralLink:copyRefLink,applyReferralCode:applyRefCode,editMyRefCode:editMyRefCode,
             resetProfile,confirmReset,
             openModal,closeModal,closeAllModals,
-            openAchievementDetail:openAchDetail,openLevelsModal,
+            openAchievementDetail:openAchDetail,openAchDetail,openLevelsModal,
             syncAvatar,trackProductView:trackView,renderOrders,
             // NFT exports
             openNftDetail, addNft, getNftCollection, nftSellStub, nftTradeStub,
@@ -1518,6 +1579,9 @@ const Profile = (() => {
             openNftCustomizationModal, setNftCustom, toggleNftOnHeader, saveNftCustomization,
             // Region exports  <-- ДОБАВЬ ЭТИ ДВЕ
             openRegionModal, setRegion,
+            // Auth exports
+            getUserData: () => userData,
+            save,
             reload: () => { renderAll(); },
         };
 })();

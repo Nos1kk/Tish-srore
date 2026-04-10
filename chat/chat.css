@@ -11,10 +11,13 @@
   margin: 24px 0;
   border-radius: var(--radius-2xl);
   overflow: hidden;
-  background: white;
+  background: var(--color-bg-elevated, white);
   border: 1px solid var(--color-border-soft);
   box-shadow: var(--shadow-lg);
   max-height: calc(100vh - var(--navbar-height) - 48px);
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
 }
 
 /* ===== CHAT LIST ===== */
@@ -85,7 +88,7 @@
 
 .chat-list__search-input:focus {
   border-color: var(--purple-300);
-  background: white;
+  background: var(--color-bg-elevated, white);
 }
 
 .chat-list__search-icon {
@@ -294,6 +297,9 @@
   max-height: 100%;
   min-height: 0;
   overflow: hidden;
+  position: relative;
+  z-index: 1;
+  background: var(--color-bg-elevated, white);
 }
 
 .chat-window--empty {
@@ -531,7 +537,9 @@
   background: linear-gradient(135deg, var(--purple-500), var(--magenta-500));
   color: white;
   border-bottom-right-radius: 4px;
-  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.2);
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.25);
+  position: relative;
+  z-index: 1;
 }
 
 .chat-msg__time {
@@ -650,7 +658,7 @@
   display: flex;
   gap: 4px;
   padding: 6px 10px;
-  background: white;
+  background: var(--color-bg-elevated, white);
   border: 1px solid var(--color-border-soft);
   border-radius: var(--radius-full);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 0 20px rgba(139, 92, 246, 0.08);
@@ -766,7 +774,7 @@
   align-items: center;
   justify-content: center;
   transition: all 0.2s var(--ease-out-expo);
-  background: white;
+  background: var(--color-bg-elevated, white);
 }
 
 .chat-msg__check--active {
@@ -872,7 +880,7 @@
 .chat-context-menu {
   position: fixed;
   z-index: 9000;
-  background: white;
+  background: var(--color-bg-elevated, white);
   border: 1px solid rgba(139, 92, 246, 0.12);
   border-radius: 16px;
   padding: 6px;
@@ -1267,8 +1275,10 @@
 .chat-input {
   padding: 16px 24px;
   border-top: 1px solid var(--color-border-soft);
-  background: white;
+  background: var(--color-bg-elevated, white);
   flex-shrink: 0;
+  position: relative;
+  z-index: 2;
 }
 
 .chat-input--disabled {
@@ -1433,7 +1443,7 @@
 
 .chat-input__field:focus {
   border-color: var(--purple-300);
-  background: white;
+  background: var(--color-bg-elevated, white);
   box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.08);
 }
 

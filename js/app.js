@@ -54,10 +54,9 @@ const App = (() => {
 
     function saveFavorites() {
         try {
-            localStorage.setItem(
-                'tish_favorites',
-                JSON.stringify([...state.favorites])
-            );
+            const data = [...state.favorites];
+            localStorage.setItem('tish_favorites', JSON.stringify(data));
+            if (typeof Storage !== 'undefined' && Storage.set) Storage.set('tish_favorites', data);
         } catch (e) {}
     }
 
@@ -157,12 +156,7 @@ const App = (() => {
             setTimeout(() => toast.remove(), 400);
         }, duration);
 
-        // Также добавляем в панель уведомлений
-        try {
-            if (typeof Navigation !== 'undefined' && Navigation.addNotification) {
-                Navigation.addNotification(message, type);
-            }
-        } catch (e) {}
+        // Не добавляем тосты в уведомления — Notifications module сам управляет
     }
 
     /* ─────────────────────────────────────────
@@ -386,6 +380,64 @@ const App = (() => {
                 if (!hasOpen) document.body.style.overflow = '';
             }
         });
+
+        // Re-init scroll reveal on page change
+        document.addEventListener('pageChange', () => {
+            setTimeout(_initScrollReveal, 100);
+        });
+    }
+
+    /* ─────────────────────────────────────────
+       SCROLL REVEAL (IntersectionObserver)
+    ───────────────────────────────────────── */
+    function _initScrollReveal() {
+        const els = document.querySelectorAll(
+            '.product-card, .profile-card, .card, .catalog-header, ' +
+            '.sub-hero, .nft-hero, .partners-hero, .referral-hero, ' +
+            '.partner-tier-card, .nft-case-card, .sub-level-card'
+        );
+        if (!els.length) return;
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+        els.forEach((el, i) => {
+            if (!el.classList.contains('reveal')) {
+                el.classList.add('reveal');
+                // Stagger delay for grid children
+                const delay = Math.min(i % 6, 5);
+                if (delay > 0) el.classList.add('reveal-delay-' + delay);
+            }
+            if (!el.classList.contains('is-visible')) {
+                observer.observe(el);
+            }
+        });
+    }
+
+    /* ─────────────────────────────────────────
+       CURSOR LIGHT (desktop only)
+    ───────────────────────────────────────── */
+    function _initCursorLight() {
+        if (!window.matchMedia('(hover: hover)').matches) return;
+        const light = document.getElementById('cursorLight');
+        if (!light) return;
+
+        let ticking = false;
+        document.addEventListener('mousemove', (e) => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                light.style.left = e.clientX + 'px';
+                light.style.top = e.clientY + 'px';
+                ticking = false;
+            });
+        }, { passive: true });
     }
 
     /* ─────────────────────────────────────────
@@ -393,6 +445,11 @@ const App = (() => {
     ───────────────────────────────────────── */
     function init() {
         console.log('%c🚀 TISH STORE v3 initializing...', 'color:#8b5cf6;font-weight:700');
+
+        // 0. Auth check
+        if (typeof Auth !== 'undefined' && Auth.init) {
+            Auth.init();
+        }
 
         // 1. Загрузить избранное из storage
         loadFavorites();
@@ -415,6 +472,12 @@ const App = (() => {
 
         // 3. Генерация фона
         generateStars();
+
+        // 3b. Scroll reveal system
+        _initScrollReveal();
+
+        // 3c. Cursor light effect (desktop)
+        _initCursorLight();
 
         // 4. Инициализация навигации
         if (typeof Navigation !== 'undefined') {

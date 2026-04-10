@@ -1217,6 +1217,7 @@ const Chat = (() => {
       profile.stats.purchases = (profile.stats.purchases || 0) + 1;
       profile.stats.spent = (profile.stats.spent || 0) + o.price;
       localStorage.setItem('tish_profile', JSON.stringify(profile));
+      if (typeof Storage !== 'undefined' && Storage.set) Storage.set('tish_profile', profile);
     }
     return true;
   }
@@ -1402,6 +1403,7 @@ const Chat = (() => {
       App.showToast('Сообщение закреплено', 'success');
     }
     localStorage.setItem('chat_pinned_' + activeChatId, JSON.stringify(pinned));
+    if (typeof Storage !== 'undefined' && Storage.set) Storage.set('chat_pinned_' + activeChatId, pinned);
     renderPinnedBar();
   }
 

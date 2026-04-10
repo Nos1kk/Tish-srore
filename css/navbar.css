@@ -85,6 +85,7 @@
     display: flex;
     align-items: center;
     gap: 4px;
+    position: relative;
 }
 
 .navbar__link {
@@ -96,8 +97,10 @@
     font-weight: 500;
     color: var(--color-muted);
     border-radius: var(--radius-full);
-    transition: all var(--transition-fast);
+    transition: color 0.2s ease, background 0.2s ease;
     position: relative;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .navbar__link svg {
@@ -106,6 +109,7 @@
     stroke: currentColor;
     fill: none;
     stroke-width: 2;
+    flex-shrink: 0;
 }
 
 .navbar__link:hover {
@@ -117,6 +121,18 @@
     color: var(--purple-600);
     background: rgba(139, 92, 246, 0.1);
     font-weight: 600;
+}
+
+/* Nav indicator underline */
+.navbar__nav-indicator {
+    position: absolute;
+    bottom: -2px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple-500), var(--magenta-500));
+    border-radius: 3px;
+    transition: all 0.35s var(--ease-out-expo);
+    opacity: 0;
+    pointer-events: none;
 }
 
 .navbar__link-badge {
@@ -167,13 +183,20 @@
 
 .navbar__notification-dot {
     position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 8px;
-    height: 8px;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
     background: var(--color-error);
-    border-radius: 50%;
+    border-radius: 9px;
     border: 2px solid white;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: white;
 }
 
 /* Avatar */
@@ -206,14 +229,7 @@
 }
 
 .navbar__avatar-badge {
-    position: absolute;
-    top: -2px;
-    right: -2px;
-    width: 14px;
-    height: 14px;
-    background: var(--color-success);
-    border-radius: 50%;
-    border: 2px solid white;
+    display: none;
 }
 
 /* ===== MOBILE MENU BUTTON ===== */

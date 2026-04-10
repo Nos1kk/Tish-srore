@@ -126,20 +126,30 @@ const Navigation = (() => {
 
     function openSidebar() {
         sidebarOpen = true;
-        if (sidebar) sidebar.classList.add('is-open');
+        if (sidebar) {
+            sidebar.classList.add('is-open');
+            sidebar.classList.add('mobile-open');
+        }
         if (sidebarOverlay) {
             sidebarOverlay.classList.add('is-visible');
+            sidebarOverlay.classList.add('active');
         }
+        document.body.classList.add('sidebar-mobile-open');
         // НЕ блюрим body — только перекрываем оверлеем
         document.body.style.overflow = 'hidden';
     }
 
     function closeSidebar() {
         sidebarOpen = false;
-        if (sidebar) sidebar.classList.remove('is-open');
+        if (sidebar) {
+            sidebar.classList.remove('is-open');
+            sidebar.classList.remove('mobile-open');
+        }
         if (sidebarOverlay) {
             sidebarOverlay.classList.remove('is-visible');
+            sidebarOverlay.classList.remove('active');
         }
+        document.body.classList.remove('sidebar-mobile-open');
         document.body.style.overflow = '';
     }
 
@@ -226,6 +236,7 @@ const Navigation = (() => {
         notifications.forEach(n => n.read = true);
         try {
             localStorage.setItem('tish_notifications', JSON.stringify(notifications));
+            if (typeof Storage !== 'undefined' && Storage.set) Storage.set('tish_notifications', notifications);
         } catch (e) {}
 
         // Обновить бейдж
@@ -285,6 +296,7 @@ const Navigation = (() => {
     function clearNotifications() {
         try {
             localStorage.setItem('tish_notifications', JSON.stringify([]));
+            if (typeof Storage !== 'undefined' && Storage.set) Storage.set('tish_notifications', []);
         } catch (e) {}
         const panel = document.getElementById('notifPanel');
         if (panel) renderNotifications(panel);
@@ -311,6 +323,7 @@ const Navigation = (() => {
 
         try {
             localStorage.setItem('tish_notifications', JSON.stringify(notifications));
+            if (typeof Storage !== 'undefined' && Storage.set) Storage.set('tish_notifications', notifications);
         } catch (e) {}
 
         const unread = notifications.filter(n => !n.read).length;
@@ -610,6 +623,8 @@ const Navigation = (() => {
                 e.preventDefault();
                 const page = link.dataset.page;
                 if (page) showPage(page);
+                // Close sidebar on mobile after navigation
+                if (window.innerWidth <= 1024) closeSidebar();
             });
         });
 
@@ -628,17 +643,17 @@ const Navigation = (() => {
             avatarBtn.addEventListener('click', () => showPage('profile'));
         }
 
-        // Notification button
-        const notifBtn = document.getElementById('notifBtn');
-        if (notifBtn) {
-            notifBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                toggleNotifPanel();
-            });
-        }
+        // Notification button — handled by Notifications module (index.html)
 
         // Scroll
         window.addEventListener('scroll', handleScroll, { passive: true });
+
+        // Reset mobile drawer state on viewport grow
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                closeSidebar();
+            }
+        });
 
         // Keyboard Escape
         document.addEventListener('keydown', (e) => {
@@ -653,7 +668,6 @@ const Navigation = (() => {
         syncNavbarAvatar();
         syncCartBadge();
         syncFavBadge();
-        loadNotifBadge();
 
         // Переинициализировать синхронизацию при изменении storage
         window.addEventListener('storage', (e) => {
@@ -662,7 +676,7 @@ const Navigation = (() => {
             }
             if (e.key === 'tish_cart') syncCartBadge();
             if (e.key === 'tish_favorites') syncFavBadge();
-            if (e.key === 'tish_notifications') loadNotifBadge();
+            // tish_notifications badge handled by Notifications module
         });
 
         // Слушаем события от других модулей

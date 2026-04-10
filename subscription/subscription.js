@@ -84,6 +84,7 @@ const Subscription = (() => {
 
     function saveSubData(data) {
         try { localStorage.setItem('tish_subscription', JSON.stringify(data)); } catch(e) {}
+        if (typeof Storage !== 'undefined' && Storage.set) Storage.set('tish_subscription', data);
     }
 
     function getDefaultSubData() {

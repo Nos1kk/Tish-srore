@@ -39,7 +39,7 @@
     width: 90%;
     max-width: 520px;
     max-height: 85vh;
-    background: white;
+    background: var(--color-bg-elevated, white);
     border-radius: var(--radius-2xl);
     box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
     overflow-y: auto;
@@ -61,7 +61,7 @@
     border-bottom: 1px solid var(--color-border-soft);
     position: sticky;
     top: 0;
-    background: white;
+    background: var(--color-bg-elevated, white);
     z-index: 2;
 }
 
@@ -129,7 +129,7 @@
     border-top: 1px solid var(--color-border-soft);
     position: sticky;
     bottom: 0;
-    background: white;
+    background: var(--color-bg-elevated, white);
 }
 
 /* Modal form overrides */
@@ -228,7 +228,7 @@
     font-size: 0.75rem;
     font-weight: 600;
     text-align: center;
-    background: white;
+    background: var(--color-bg-elevated, white);
 }
 
 
@@ -296,7 +296,7 @@
     border: 3px solid transparent;
     transition: transform 0.3s ease,
                 border-color 0.3s ease;
-    background: white;
+    background: var(--color-bg-elevated, white);
 }
 
 .theme-option:hover {
@@ -542,7 +542,7 @@
     align-items: center;
     gap: 12px;
     padding: 10px 14px;
-    background: white;
+    background: var(--color-bg-elevated, white);
     border-radius: var(--radius-lg);
     font-size: 0.88rem;
     font-weight: 500;
@@ -981,7 +981,7 @@
 
 /* Warm Theme */
 .profile-page.theme-warm .profile-header { background: #fffbeb; }
-.profile-page.theme-warm .profile-card { background: #fffbeb; border-color: #fde68a; }
+.profile-page.theme-warm .profile-card:not(.balance-card) { background: #fffbeb; border-color: #fde68a; }
 .profile-page.theme-warm .purchase-item { background: #fef3c7; }
 .profile-page.theme-warm .achievement { background: #fef3c7; }
 .profile-page.theme-warm .review-item { background: #fef3c7; }
@@ -997,7 +997,7 @@
 
 /* Ocean Theme */
 .profile-page.theme-ocean .profile-header { background: #f0f9ff; }
-.profile-page.theme-ocean .profile-card { background: #f0f9ff; border-color: #bae6fd; }
+.profile-page.theme-ocean .profile-card:not(.balance-card) { background: #f0f9ff; border-color: #bae6fd; }
 .profile-page.theme-ocean .purchase-item { background: #e0f2fe; }
 .profile-page.theme-ocean .achievement { background: #e0f2fe; }
 .profile-page.theme-ocean .review-item { background: #e0f2fe; }
@@ -1014,7 +1014,7 @@
 /* Dark Theme — ИСПРАВЛЕНО: полное покрытие всех элементов */
 .profile-page.theme-dark { color: #e2e8f0; }
 .profile-page.theme-dark .profile-header { background: #1e1b4b; border-color: #312e81; }
-.profile-page.theme-dark .profile-card { background: #1e1b4b; border-color: #312e81; color: #e2e8f0; }
+.profile-page.theme-dark .profile-card:not(.balance-card) { background: #1e1b4b; border-color: #312e81; color: #e2e8f0; }
 .profile-page.theme-dark .profile-card__title { color: #e2e8f0; }
 .profile-page.theme-dark .profile-card__action { color: #a5b4fc; }
 .profile-page.theme-dark .profile-card:hover { border-color: #4338ca; }

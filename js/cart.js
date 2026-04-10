@@ -15,6 +15,7 @@ const Cart = (() => {
 
     function save() {
         try { localStorage.setItem('tish_cart', JSON.stringify(items)); } catch(e) {}
+        if (typeof Storage !== 'undefined' && Storage.set) Storage.set('tish_cart', items);
         updateBadge();
         renderQuickView();
     }
@@ -162,6 +163,7 @@ const Cart = (() => {
         order.prepaidAt = new Date().toISOString();
         order.chatId = 'chat_' + order.id;
         localStorage.setItem('tish_orders', JSON.stringify(orders));
+        if (typeof Storage !== 'undefined' && Storage.set) Storage.set('tish_orders', orders);
         App.showToast(`Предоплата ${formatCartPrice(order.prepayment)} за "${order.productName}" принята! Чат создан 💬`, 'success', 5000);
         if (typeof Profile !== 'undefined' && Profile.renderAll) Profile.renderAll();
     }
@@ -264,6 +266,7 @@ const Cart = (() => {
         });
 
         localStorage.setItem('tish_orders', JSON.stringify(orders));
+        if (typeof Storage !== 'undefined' && Storage.set) Storage.set('tish_orders', orders);
         clearCart();
         Profile.closeModal('cartModal');
         App.showToast('Заказы оформлены! Оплатите предоплату для начала работы 🎉', 'success', 5000);

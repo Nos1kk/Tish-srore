@@ -106,7 +106,7 @@
 
 .admin-stat-card {
     padding: 24px;
-    background: white;
+    background: var(--color-bg-elevated, white);
     border: 1px solid var(--color-border-soft);
     border-radius: var(--radius-xl);
     transition: all 0.4s var(--ease-out-expo);
@@ -243,7 +243,7 @@
 
 /* Product table */
 .admin-table-wrapper {
-    background: white;
+    background: var(--color-bg-elevated, white);
     border: 1px solid var(--color-border-soft);
     border-radius: var(--radius-2xl);
     overflow: hidden;
@@ -397,7 +397,7 @@
     width: 100%;
     max-height: 90vh;
     overflow-y: auto;
-    background: white;
+    background: var(--color-bg-elevated, white);
     border-radius: var(--radius-2xl);
     box-shadow: var(--shadow-2xl);
     transform: translateY(30px) scale(0.95);
@@ -605,7 +605,7 @@
     align-items: center;
     gap: 14px;
     padding: 16px;
-    background: white;
+    background: var(--color-bg-elevated, white);
     border: 1px solid var(--color-border-soft);
     border-radius: var(--radius-xl);
     cursor: pointer;
@@ -751,7 +751,7 @@
     font-weight: 800;
     font-size: 1rem;
     color: var(--purple-600);
-    background: white;
+    background: var(--color-bg-elevated, white);
     border-radius: var(--radius-lg);
 }
 
@@ -798,7 +798,7 @@
     align-items: center;
     gap: 12px;
     padding: 14px;
-    background: white;
+    background: var(--color-bg-elevated, white);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-sm);
 }
@@ -930,7 +930,7 @@
 
 /* Admin Card */
 .admin-card {
-    background: white;
+    background: var(--color-bg-elevated, white);
     border: 1px solid var(--color-border-soft);
     border-radius: var(--radius-xl);
     padding: 24px;
@@ -1124,7 +1124,7 @@
 }
 
 .admin-achievement-card {
-    background: white;
+    background: var(--color-bg-elevated, white);
     border: 1px solid var(--color-border-soft);
     border-radius: var(--radius-xl);
     padding: 20px;

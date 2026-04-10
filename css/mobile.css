@@ -1,0 +1,706 @@
+/* =====================================================
+   TISH STORE — MOBILE & RESPONSIVE OVERRIDES
+   Comprehensive mobile optimization
+   ===================================================== */
+
+/* =====================================================
+   TABLET (≤ 1024px)
+   ===================================================== */
+@media (max-width: 1024px) {
+    :root {
+        --navbar-height: 60px;
+        --sidebar-width: 280px;
+    }
+
+    /* --- Navbar --- */
+    .navbar {
+        height: var(--navbar-height);
+        padding: 0 12px;
+    }
+
+    .navbar.scrolled {
+        height: 56px;
+    }
+
+    .navbar__logo span {
+        font-size: 1.05rem;
+    }
+
+    .navbar__actions {
+        gap: 6px;
+    }
+
+    .navbar__notification,
+    .navbar__avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .navbar__notification svg,
+    .navbar__avatar svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* --- Main Content --- */
+    .main-content {
+        margin-left: 0;
+        padding-bottom: 40px;
+    }
+
+    .container {
+        padding: 0 16px;
+    }
+
+    /* --- Notification Panel --- */
+    .notif-panel {
+        right: 8px;
+        left: 8px;
+        width: auto;
+        max-width: 420px;
+    }
+
+    /* --- Profile 2-col → 1-col --- */
+    .profile-content {
+        grid-template-columns: 1fr !important;
+    }
+
+    .profile-sidebar {
+        order: -1;
+    }
+
+    /* --- Tooltips off on touch --- */
+    [data-tooltip]::after {
+        display: none;
+    }
+}
+
+/* =====================================================
+   MOBILE (≤ 768px)
+   ===================================================== */
+@media (max-width: 768px) {
+    :root {
+        --navbar-height: 56px;
+    }
+
+    /* --- Navbar --- */
+    .navbar {
+        height: var(--navbar-height);
+    }
+
+    .navbar__logo-mark {
+        width: 34px;
+        height: 34px;
+    }
+
+    .navbar__logo-mark svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .navbar__logo {
+        gap: 8px;
+        font-size: 1rem;
+    }
+
+    .navbar__notification,
+    .navbar__avatar {
+        width: 38px;
+        height: 38px;
+    }
+
+    .navbar__mobile-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .container {
+        padding: 0 12px;
+    }
+
+    /* --- Sidebar on mobile --- */
+    .sidebar {
+        width: 85vw;
+        max-width: 320px;
+        padding: 16px 10px;
+    }
+
+    .sidebar__promo {
+        padding: 16px;
+    }
+
+    .sidebar-toggle {
+        display: none;
+    }
+
+    /* --- Notification Panel: full width --- */
+    .notif-panel {
+        top: calc(var(--navbar-height) + 4px);
+        right: 6px;
+        left: 6px;
+        width: auto;
+        max-width: 100%;
+        max-height: 70vh;
+        border-radius: 16px;
+    }
+
+    .notif-panel__header {
+        padding: 14px 16px 10px;
+    }
+
+    .notif-item {
+        padding: 12px 16px;
+    }
+
+    /* --- Catalog --- */
+    .catalog-header__title {
+        font-size: 1.5rem;
+    }
+
+    .catalog-tabs-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        margin: 0 -12px;
+        padding: 0 12px;
+    }
+
+    .catalog-tabs-wrapper::-webkit-scrollbar {
+        display: none;
+    }
+
+    .catalog-tabs {
+        flex-wrap: nowrap;
+        white-space: nowrap;
+        padding-bottom: 4px;
+    }
+
+    .catalog-tab {
+        flex-shrink: 0;
+        padding: 8px 14px;
+        font-size: 0.8rem;
+    }
+
+    .product-card {
+        border-radius: 16px;
+    }
+
+    /* --- Chat mobile single-panel --- */
+    .chat-page {
+        margin: 8px 0;
+    }
+
+    .chat-list {
+        border-radius: 16px;
+    }
+
+    .chat-window {
+        border-radius: 16px;
+    }
+
+    .chat-window__header {
+        padding: 12px 16px;
+    }
+
+    .chat-msg__bubble {
+        padding: 10px 14px;
+        font-size: 0.88rem;
+    }
+
+    /* --- Profile --- */
+    .profile-page {
+        padding: 20px 0 60px;
+    }
+
+    .profile-content {
+        gap: 16px;
+    }
+
+    .profile-card {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .profile-card__header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    /* Profile banner */
+    .profile-banner {
+        padding: 24px 16px;
+        border-radius: 16px;
+    }
+
+    .profile-avatar {
+        width: 72px;
+        height: 72px;
+    }
+
+    .profile-avatar__img,
+    .profile-avatar__wrapper {
+        width: 72px;
+        height: 72px;
+    }
+
+    .profile-info__name {
+        font-size: 1.2rem;
+    }
+
+    .profile-stats-row {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .profile-stat-card {
+        flex: 1 1 calc(50% - 8px);
+        min-width: 130px;
+    }
+
+    /* Profile tabs */
+    .profile-tabs {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        flex-wrap: nowrap;
+    }
+
+    .profile-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .profile-tab {
+        flex-shrink: 0;
+        padding: 10px 14px;
+        font-size: 0.82rem;
+        white-space: nowrap;
+    }
+
+    /* --- Subscription --- */
+    .sub-hero {
+        padding: 24px 16px;
+        border-radius: 16px;
+    }
+
+    .sub-hero__title {
+        font-size: 1.4rem;
+    }
+
+    /* --- NFT Shop --- */
+    .nft-hero {
+        padding: 24px 16px;
+        border-radius: 16px;
+    }
+
+    .nft-hero__title {
+        font-size: 1.4rem;
+    }
+
+    /* --- Partners --- */
+    .partners-hero {
+        padding: 24px 16px;
+        border-radius: 16px;
+    }
+
+    .partners-hero__title {
+        font-size: 1.4rem;
+    }
+
+    /* --- Referrals --- */
+    .referral-hero {
+        padding: 24px 16px;
+        border-radius: 16px;
+    }
+
+    /* --- Buttons --- */
+    .btn {
+        padding: 12px 24px;
+        font-size: 0.85rem;
+    }
+
+    .btn-lg {
+        padding: 14px 28px;
+    }
+
+    /* --- Sections --- */
+    .section {
+        padding: 60px 0;
+    }
+
+    .section__header {
+        margin-bottom: 36px;
+    }
+
+    .section__title {
+        font-size: 1.6rem;
+    }
+
+    /* --- Cards --- */
+    .card {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    /* --- Modals --- */
+    .product-modal__overlay {
+        padding: 8px;
+    }
+
+    .product-modal__content {
+        border-radius: 16px;
+        max-height: 90vh;
+    }
+
+    .product-modal__body {
+        padding: 16px;
+    }
+
+    /* --- Background effects: reduce for perf --- */
+    .bg-orb {
+        opacity: 0.15;
+        filter: blur(60px);
+    }
+
+    .bg-orb--3,
+    .bg-orb--4 {
+        display: none;
+    }
+
+    .bg-grid {
+        display: none;
+    }
+
+    .stars-container .star {
+        animation-duration: 6s;
+    }
+
+    /* --- Empty states --- */
+    .empty-state {
+        padding: 40px 16px;
+    }
+
+    .empty-state__icon {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* =====================================================
+   SMALL MOBILE (≤ 480px)
+   ===================================================== */
+@media (max-width: 480px) {
+    :root {
+        --navbar-height: 52px;
+    }
+
+    .navbar__logo span {
+        display: none;
+    }
+
+    .navbar__actions {
+        gap: 4px;
+    }
+
+    .navbar__notification,
+    .navbar__avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .navbar__notification svg,
+    .navbar__avatar svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .navbar__mobile-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .navbar__mobile-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .container {
+        padding: 0 10px;
+    }
+
+    /* --- Catalog --- */
+    .catalog-header__title {
+        font-size: 1.25rem;
+    }
+
+    .catalog-search__input {
+        padding: 10px 14px 10px 40px;
+        font-size: 0.88rem;
+    }
+
+    .catalog-search__icon {
+        left: 12px;
+    }
+
+    .product-grid {
+        gap: 14px;
+    }
+
+    .product-card__body {
+        padding: 14px;
+    }
+
+    .product-card__title {
+        font-size: 0.92rem;
+    }
+
+    /* --- Chat --- */
+    .chat-item {
+        padding: 10px 12px;
+    }
+
+    .chat-item__avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .chat-item__name {
+        font-size: 0.85rem;
+    }
+
+    .chat-msg {
+        max-width: 92%;
+    }
+
+    .chat-input__field {
+        font-size: 0.88rem;
+    }
+
+    /* --- Profile --- */
+    .profile-page {
+        padding: 12px 0 40px;
+    }
+
+    .profile-banner {
+        padding: 18px 12px;
+    }
+
+    .profile-avatar {
+        width: 60px;
+        height: 60px;
+    }
+
+    .profile-avatar__img,
+    .profile-avatar__wrapper {
+        width: 60px;
+        height: 60px;
+    }
+
+    .profile-info__name {
+        font-size: 1rem;
+    }
+
+    .profile-stat-card {
+        flex: 1 1 100%;
+    }
+
+    .profile-card {
+        padding: 14px;
+    }
+
+    /* --- Modals full-screen on small mobile --- */
+    .product-modal__overlay {
+        padding: 0;
+    }
+
+    .product-modal__content {
+        border-radius: 16px 16px 0 0;
+        max-height: 100vh;
+        margin-top: auto;
+    }
+
+    /* --- Buttons --- */
+    .btn {
+        padding: 11px 20px;
+        font-size: 0.82rem;
+    }
+
+    .btn-lg {
+        padding: 13px 24px;
+        font-size: 0.88rem;
+    }
+
+    /* --- Section --- */
+    .section__title {
+        font-size: 1.3rem;
+    }
+
+    .section__desc {
+        font-size: 0.92rem;
+    }
+
+    /* --- Notification panel --- */
+    .notif-panel {
+        right: 4px;
+        left: 4px;
+        max-height: 75vh;
+        border-radius: 14px;
+    }
+
+    .notif-item__icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+    }
+
+    .notif-item__title {
+        font-size: 0.8rem;
+    }
+
+    .notif-item__text {
+        font-size: 0.74rem;
+    }
+}
+
+/* =====================================================
+   TOUCH DEVICE OPTIMIZATIONS
+   ===================================================== */
+@media (hover: none) and (pointer: coarse) {
+    /* Disable hover effects that cause sticky states on touch */
+    .btn:hover {
+        transform: none;
+    }
+
+    .btn-primary:hover {
+        transform: none;
+        box-shadow: var(--shadow-purple);
+    }
+
+    .btn-secondary:hover {
+        transform: none;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .card--interactive:hover {
+        transform: none;
+    }
+
+    .product-card:hover {
+        transform: none;
+    }
+
+    .product-card:hover .product-card__img img {
+        transform: none;
+    }
+
+    .navbar__avatar:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    /* Increase tap targets */
+    .sidebar__link {
+        padding: 13px 16px;
+        min-height: 44px;
+    }
+
+    .catalog-tab {
+        min-height: 44px;
+    }
+
+    .chat-item {
+        min-height: 60px;
+    }
+
+    /* Active states for touch feedback */
+    .btn:active {
+        transform: scale(0.97);
+        transition-duration: 0.1s;
+    }
+
+    .sidebar__link:active {
+        background: rgba(139, 92, 246, 0.12);
+    }
+
+    .product-card:active {
+        transform: scale(0.98);
+        transition-duration: 0.1s;
+    }
+
+    .chat-item:active {
+        background: rgba(139, 92, 246, 0.08);
+    }
+
+    /* Smoother scrolling */
+    .chat-msgs,
+    .chat-list__items,
+    .notif-panel__body {
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* =====================================================
+   SAFE AREAS (notch devices)
+   ===================================================== */
+@supports (padding: env(safe-area-inset-top)) {
+    .navbar {
+        padding-top: env(safe-area-inset-top);
+    }
+
+    .sidebar {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .chat-input {
+        padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    }
+
+    @media (max-width: 768px) {
+        .main-content {
+            padding-bottom: calc(40px + env(safe-area-inset-bottom));
+        }
+    }
+}
+
+/* =====================================================
+   LANDSCAPE PHONE
+   ===================================================== */
+@media (max-height: 500px) and (orientation: landscape) {
+    .chat-page {
+        height: calc(100vh - var(--navbar-height) - 8px);
+        max-height: calc(100vh - var(--navbar-height) - 8px);
+    }
+
+    .notif-panel {
+        max-height: 80vh;
+    }
+
+    .sidebar {
+        padding: 8px 10px;
+    }
+
+    .sidebar__promo {
+        display: none;
+    }
+}
+
+/* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .bg-orb {
+        animation: none;
+    }
+
+    .preloader__ring {
+        animation: none;
+    }
+}

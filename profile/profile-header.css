@@ -113,7 +113,7 @@
 
 .profile-banner__star {
     position: absolute;
-    background: white;
+    background: var(--color-bg-elevated, white);
     border-radius: 50%;
     animation: bannerStarTwinkle var(--dur, 4s) ease-in-out infinite;
     opacity: var(--star-opacity, 0.4);
@@ -385,15 +385,7 @@
 }
 
 .profile-avatar__status {
-    position: absolute;
-    bottom: 8px;
-    right: 8px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: #22c55e;
-    border: 3px solid var(--color-bg, #0a0a1a);
-    z-index: 4;
+    display: none;
 }
 
 /* ===== NAME ROW (centered) ===== */

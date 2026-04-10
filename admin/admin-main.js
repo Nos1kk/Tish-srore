@@ -98,28 +98,29 @@ const Admin = (() => {
     }
 
     // ===== DATA HELPERS (shared across all modules) =====
+    const _sync = (k, v) => { if (typeof Storage !== 'undefined' && Storage.set) Storage.set(k, v); };
     function getOrders() { return JSON.parse(localStorage.getItem('tish_orders') || '[]'); }
-    function saveOrders(o) { localStorage.setItem('tish_orders', JSON.stringify(o)); }
+    function saveOrders(o) { localStorage.setItem('tish_orders', JSON.stringify(o)); _sync('tish_orders', o); }
     function getProfile() { return JSON.parse(localStorage.getItem('tish_profile') || '{}'); }
-    function saveProfile(p) { localStorage.setItem('tish_profile', JSON.stringify(p)); }
+    function saveProfile(p) { localStorage.setItem('tish_profile', JSON.stringify(p)); _sync('tish_profile', p); }
     function getProducts() { return JSON.parse(localStorage.getItem('tish_admin_products') || '[]'); }
-    function saveProducts(p) { localStorage.setItem('tish_admin_products', JSON.stringify(p)); }
+    function saveProducts(p) { localStorage.setItem('tish_admin_products', JSON.stringify(p)); _sync('tish_admin_products', p); }
     function getAdminLog() { return JSON.parse(localStorage.getItem('tish_admin_log') || '[]'); }
-    function saveAdminLog(l) { localStorage.setItem('tish_admin_log', JSON.stringify(l)); }
+    function saveAdminLog(l) { localStorage.setItem('tish_admin_log', JSON.stringify(l)); _sync('tish_admin_log', l); }
     function getAdminNfts() { return JSON.parse(localStorage.getItem('tish_admin_nfts') || '[]'); }
-    function saveAdminNfts(n) { localStorage.setItem('tish_admin_nfts', JSON.stringify(n)); }
+    function saveAdminNfts(n) { localStorage.setItem('tish_admin_nfts', JSON.stringify(n)); _sync('tish_admin_nfts', n); }
     function getAdminCollections() { return JSON.parse(localStorage.getItem('tish_admin_collections') || '[]'); }
-    function saveAdminCollections(c) { localStorage.setItem('tish_admin_collections', JSON.stringify(c)); }
+    function saveAdminCollections(c) { localStorage.setItem('tish_admin_collections', JSON.stringify(c)); _sync('tish_admin_collections', c); }
     function getAdminCases() { return JSON.parse(localStorage.getItem('tish_admin_cases') || '[]'); }
-    function saveAdminCases(c) { localStorage.setItem('tish_admin_cases', JSON.stringify(c)); }
+    function saveAdminCases(c) { localStorage.setItem('tish_admin_cases', JSON.stringify(c)); _sync('tish_admin_cases', c); }
     function getAchievements() { return JSON.parse(localStorage.getItem('tish_admin_achievements') || '[]'); }
-    function saveAchievements(a) { localStorage.setItem('tish_admin_achievements', JSON.stringify(a)); }
+    function saveAchievements(a) { localStorage.setItem('tish_admin_achievements', JSON.stringify(a)); _sync('tish_admin_achievements', a); }
     function getNotifications() { return JSON.parse(localStorage.getItem('tish_admin_notifs') || '[]'); }
-    function saveNotifications(n) { localStorage.setItem('tish_admin_notifs', JSON.stringify(n)); }
+    function saveNotifications(n) { localStorage.setItem('tish_admin_notifs', JSON.stringify(n)); _sync('tish_admin_notifs', n); }
     function getSiteSettings() { return JSON.parse(localStorage.getItem('tish_site_settings') || '{}'); }
-    function saveSiteSettings(s) { localStorage.setItem('tish_site_settings', JSON.stringify(s)); }
+    function saveSiteSettings(s) { localStorage.setItem('tish_site_settings', JSON.stringify(s)); _sync('tish_site_settings', s); }
     function getRefSettings() { return JSON.parse(localStorage.getItem('tish_ref_settings') || '{"regBonus":50,"firstPurchaseBonus":100,"percentFromPurchases":5,"maxReferrals":50}'); }
-    function saveRefSettings(s) { localStorage.setItem('tish_ref_settings', JSON.stringify(s)); }
+    function saveRefSettings(s) { localStorage.setItem('tish_ref_settings', JSON.stringify(s)); _sync('tish_ref_settings', s); }
 
     function logAction(action, details) {
         const log = getAdminLog();

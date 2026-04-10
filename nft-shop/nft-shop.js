@@ -265,6 +265,7 @@ const NftShop = (() => {
                 date: new Date().toISOString().split('T')[0]
             });
             localStorage.setItem('tish_profile', JSON.stringify(profileData));
+            if (typeof Storage !== 'undefined' && Storage.set) Storage.set('tish_profile', profileData);
         } catch(e) {}
 
         // Roll the NFT

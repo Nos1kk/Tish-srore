@@ -83,7 +83,7 @@
 
 .partner-tier {
     position: relative;
-    background: white;
+    background: var(--color-bg-elevated, white);
     border: 1px solid var(--color-border-soft);
     border-radius: var(--radius-2xl);
     padding: 32px 24px;
@@ -337,7 +337,7 @@
 
 .partner-stat {
     padding: 28px;
-    background: white;
+    background: var(--color-bg-elevated, white);
     border: 1px solid var(--color-border-soft);
     border-radius: var(--radius-xl);
     text-align: center;
@@ -399,7 +399,7 @@
    PARTNER EARNINGS TABLE
    ===================================================== */
 .partner-earnings {
-    background: white;
+    background: var(--color-bg-elevated, white);
     border: 1px solid var(--color-border-soft);
     border-radius: var(--radius-2xl);
     overflow: hidden;
@@ -500,7 +500,7 @@
 
 .partner-material {
     padding: 24px;
-    background: white;
+    background: var(--color-bg-elevated, white);
     border: 1px solid var(--color-border-soft);
     border-radius: var(--radius-xl);
     transition: all 0.4s var(--ease-out-expo);

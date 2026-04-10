@@ -18,7 +18,11 @@
     overflow-y: auto;
     overflow-x: hidden;
     z-index: var(--z-sidebar);
-    transition: transform 0.3s var(--ease-out-expo);
+    transition: transform 0.3s var(--ease-out-expo), opacity 0.3s ease;
+}
+
+[data-theme="dark"] .sidebar {
+    border-right-color: transparent;
 }
 
 /* ===== SECTIONS ===== */
@@ -211,14 +215,7 @@
 }
 
 .sidebar__user-avatar-status {
-    position: absolute;
-    bottom: -1px;
-    right: -1px;
-    width: 12px;
-    height: 12px;
-    background: var(--color-success);
-    border-radius: 50%;
-    border: 2px solid white;
+    display: none;
 }
 
 .sidebar__user-info {
@@ -262,32 +259,38 @@
     position: relative;
 }
 
+/* Overlay — hidden by default on all screens */
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: calc(var(--z-sidebar) - 1);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.sidebar-overlay.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1024px) {
     .sidebar {
         transform: translateX(-100%);
         box-shadow: var(--shadow-2xl);
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .sidebar.is-open {
         transform: translateX(0);
-    }
-
-    /* Overlay when sidebar is open */
-    .sidebar-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.4);
-        backdrop-filter: blur(4px);
-        z-index: calc(var(--z-sidebar) - 1);
-        opacity: 0;
-        visibility: hidden;
-        transition: all var(--transition-base);
-    }
-
-    .sidebar-overlay.is-visible {
         opacity: 1;
-        visibility: visible;
+        pointer-events: auto;
     }
 
     .main-content {
@@ -302,30 +305,40 @@
 .sidebar-toggle {
     position: fixed;
     top: calc(var(--navbar-height) + 12px);
-    left: 12px;
-    width: 40px;
-    height: 40px;
+    left: var(--sidebar-width);
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
-    background: white;
+    background: var(--color-bg-elevated, white);
     border: 1px solid var(--color-border-soft);
     box-shadow: var(--shadow-md);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 99;
+    z-index: 301;
     transition: all 0.3s ease;
+    transform: translateX(-50%);
+    outline: none;
+    /* Remove any purple artifact lines */
+    border-bottom-color: var(--color-border-soft);
 }
 
 .sidebar-toggle:hover {
     background: var(--purple-50);
     box-shadow: var(--shadow-lg);
+    transform: translateX(-50%) scale(1.1);
+}
+
+.sidebar-toggle:focus {
+    outline: none;
+    box-shadow: var(--shadow-lg);
 }
 
 .sidebar-toggle svg {
-    width: 18px;
-    height: 18px;
-    stroke: var(--color-text);
+    width: 14px;
+    height: 14px;
+    stroke: var(--color-muted);
     fill: none;
     stroke-width: 2;
     transition: transform 0.3s ease;
@@ -343,23 +356,79 @@
 }
 
 /* When sidebar is collapsed, main content takes full width */
-body.sidebar-hidden .sidebar {
-    transform: translateX(-100%);
-    pointer-events: none;
-    opacity: 0;
-}
+@media (min-width: 1025px) {
+    body.sidebar-hidden .sidebar {
+        transform: translateX(-100%);
+        pointer-events: none;
+        opacity: 0;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
 
-body.sidebar-hidden .main-content {
-    margin-left: 0 !important;
-}
+    body.sidebar-hidden .main-content {
+        margin-left: 0 !important;
+        transition: margin-left 0.3s ease;
+    }
 
-body.sidebar-hidden .sidebar-toggle svg {
-    transform: rotate(180deg);
+    body.sidebar-hidden .sidebar-toggle {
+        left: 12px;
+        transform: translateX(0);
+    }
+
+    body.sidebar-hidden .sidebar-toggle svg {
+        transform: rotate(180deg);
+    }
 }
 
 /* Mobile: sidebar always hidden by default */
 @media (max-width: 1024px) {
     .sidebar-toggle {
-        display: flex;
+        display: none;
+    }
+}
+
+/* Mobile drawer behavior (strict) */
+@media (max-width: 768px) {
+    .sidebar {
+        top: 0;
+        bottom: auto;
+        height: 100vh;
+        width: 85vw;
+        max-width: 320px;
+        z-index: 1000;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar.is-open,
+    .sidebar.mobile-open,
+    body.sidebar-mobile-open .sidebar {
+        transform: translateX(0) !important;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .sidebar-overlay {
+        z-index: 999;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+    }
+
+    .sidebar-overlay.is-visible,
+    .sidebar-overlay.active,
+    body.sidebar-mobile-open .sidebar-overlay {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    .sidebar-toggle,
+    .sidebar-toggle-arrow {
+        display: none !important;
     }
 }

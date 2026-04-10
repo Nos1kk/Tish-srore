@@ -615,7 +615,7 @@
     align-items: center;
     gap: 12px;
     padding: 14px 20px;
-    background: white;
+    background: var(--color-bg-elevated, white);
     border: 1px solid var(--color-border-soft);
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-lg);
@@ -701,7 +701,7 @@
     border-radius: var(--radius-2xl);
     border: 1px solid var(--color-border-soft);
     overflow: hidden;
-    background: white;
+    background: var(--color-bg-elevated, white);
 }
 
 .skeleton-card__image {
@@ -856,7 +856,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: #ffffff;
+    background: var(--color-bg, #ffffff);
     transition: opacity 0.6s ease, visibility 0.6s;
 }
 
@@ -1067,4 +1067,141 @@
     .preloader__core {
         animation: none !important;
     }
+}
+
+
+/* =====================================================
+   16. DESIGN ENHANCEMENTS — Glass, Parallax, Micro-interactions
+   ===================================================== */
+
+/* --- Product card hover improvements --- */
+.product-card {
+    transition: transform 0.5s var(--ease-out-expo),
+                box-shadow 0.5s var(--ease-out-expo),
+                border-color 0.4s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(139, 92, 246, 0.12),
+                0 0 0 1px rgba(139, 92, 246, 0.08);
+    border-color: rgba(139, 92, 246, 0.15);
+}
+
+/* Card shine sweep on hover */
+.product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        105deg,
+        transparent 40%,
+        rgba(255, 255, 255, 0.06) 45%,
+        rgba(255, 255, 255, 0.12) 50%,
+        rgba(255, 255, 255, 0.06) 55%,
+        transparent 60%
+    );
+    transform: translateX(-100%);
+    z-index: 5;
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+.product-card:hover::before {
+    animation: shineSweep 0.9s ease forwards;
+}
+
+/* --- Glass morphism cards --- */
+.profile-card,
+.sub-level-card,
+.partner-tier-card,
+.nft-case-card {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* --- Gradient text hover on titles --- */
+.catalog-header__title .text-gradient,
+.section__title .text-gradient {
+    background-size: 200% 100%;
+    animation: gradientShift 4s ease infinite;
+}
+
+/* --- Sidebar link hover glow --- */
+.sidebar__link:hover svg {
+    filter: drop-shadow(0 0 4px rgba(139, 92, 246, 0.3));
+    transition: filter 0.3s ease;
+}
+
+/* --- Navbar glassmorphism improvement --- */
+.navbar {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(24px) saturate(200%);
+    -webkit-backdrop-filter: blur(24px) saturate(200%);
+}
+
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 4px 24px rgba(139, 92, 246, 0.06),
+                0 1px 0 rgba(139, 92, 246, 0.04);
+}
+
+/* --- Button refined hover --- */
+.btn-primary:hover {
+    box-shadow: 0 8px 32px rgba(139, 92, 246, 0.35),
+                0 0 0 1px rgba(139, 92, 246, 0.1);
+}
+
+/* --- Input focus glow --- */
+.input:focus,
+.textarea:focus,
+.catalog-search__input:focus {
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.08),
+                0 2px 12px rgba(139, 92, 246, 0.06);
+}
+
+/* --- Smooth page section transitions --- */
+.page-section.active {
+    animation: pageFadeIn 0.45s var(--ease-out-expo) forwards;
+}
+
+/* --- Notification and sidebar subtle float --- */
+.sidebar__promo {
+    transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s ease;
+}
+
+.sidebar__promo:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.12);
+}
+
+/* --- Badge pulse on new count --- */
+.sidebar__link-badge,
+.navbar__notification-dot {
+    transition: transform 0.3s var(--ease-spring);
+}
+
+/* --- Scroll progress refined --- */
+.scroll-progress {
+    height: 2px;
+    opacity: 0.85;
+}
+
+/* --- Product card image zoom on hover --- */
+.product-card__img {
+    overflow: hidden;
+}
+
+.product-card__img img,
+.product-card__img > div {
+    transition: transform 0.6s var(--ease-out-expo);
+}
+
+.product-card:hover .product-card__img img,
+.product-card:hover .product-card__img > div {
+    transform: scale(1.05);
 }
